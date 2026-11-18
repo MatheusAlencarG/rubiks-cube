@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Gamepad2, Save, Shuffle, WandSparkles } from 'lucide-react';
 import { useSWRConfig } from 'swr';
 import {
   buttonClass,
@@ -21,6 +21,8 @@ import PresetEditor, { PresetInput } from './PresetEditor';
 import { countManualMoves, DEFAULT_APPEARANCE } from '../model/CubeSession';
 
 const pageSize = 5;
+const mainActionClass =
+  'inline-flex items-center gap-1.5 mobile:min-w-0 mobile:justify-center mobile:gap-1 mobile:px-1 mobile:py-1 mobile:text-xs [&>svg]:shrink-0';
 const noticeDurationMs = {
   saved: 3000,
   resumed: 4000,
@@ -50,6 +52,7 @@ export default function CubeControls() {
     solveCube,
     solveCubeForTesting,
     togglePause,
+    toggleFreeMode,
     loadGame,
     refresh,
   } = useCubeSession();
@@ -58,18 +61,26 @@ export default function CubeControls() {
 
   const [gamesPage, setGamesPage] = useState(1);
   const [attemptsPage, setAttemptsPage] = useState(1);
+  const { freeMode, cubeType } = session;
+  const cubeFilter = `filters[cubeType][$eq]=${cubeType}`;
   const games = usePrivatePage<SavedGame>(
     'saved-games',
     gamesPage,
     pageSize,
-    'sort[0]=savedAt:desc&sort[1]=id:desc'
+    `sort[0]=savedAt:desc&sort[1]=id:desc&${cubeFilter}`,
+    !freeMode
   );
-  const presets = usePrivateCollection<Preset>('cube-presets', 'sort[0]=name:asc');
+  const presets = usePrivateCollection<Preset>(
+    'cube-presets',
+    `sort[0]=name:asc&${cubeFilter}`,
+    !freeMode
+  );
   const attempts = usePrivatePage<Attempt>(
     'solve-attempts',
     attemptsPage,
     pageSize,
-    'sort[0]=completedAt:desc&sort[1]=id:desc'
+    `sort[0]=completedAt:desc&sort[1]=id:desc&${cubeFilter}`,
+    !freeMode
   );
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<ActionFeedback>();
@@ -79,7 +90,8 @@ export default function CubeControls() {
   const en = language.currentLanguage === 'en-us';
   const disabled = turning || busy || preferences.loading;
   const cubeDisabled = disabled || session.paused;
-  const activePreset = preferences.settings?.activePreset;
+  const configuredPreset = preferences.settings?.activePreset;
+  const activePreset = configuredPreset?.cubeType === cubeType ? configuredPreset : null;
   const moveCount = countManualMoves(session.moves);
   const lastAutoSolve = session.lastAutoSolve;
   const pauseBlocked = pauseBlockCount > 0;
@@ -123,7 +135,7 @@ export default function CubeControls() {
 
   async function run(action: () => Promise<void>) {
     const requestToken = token;
-    if (!requestToken || disabled) return false;
+    if (!requestToken || disabled || freeMode) return false;
 
     setBusy(true);
     setFeedback(undefined);
@@ -229,7 +241,7 @@ export default function CubeControls() {
     });
 
     session.attemptRecorded = true;
-    void mutateCache('/ranking', undefined, { revalidate: false });
+    void mutateCache(isRankingQuery, undefined, { revalidate: false });
     if (attemptsPage === 1) await attempts.mutate();
     else setAttemptsPage(1);
     refresh();
@@ -246,7 +258,7 @@ export default function CubeControls() {
   function deleteAttempt(documentId: string) {
     void run(async () => {
       await api(`/solve-attempts/${documentId}`, { token, method: 'DELETE' });
-      void mutateCache('/ranking', undefined, { revalidate: false });
+      void mutateCache(isRankingQuery, undefined, { revalidate: false });
       await attempts.mutate();
     });
   }
@@ -256,7 +268,7 @@ export default function CubeControls() {
       const preset = await writeDocument<Preset>(
         'cube-presets',
         token!,
-        { name, appearance },
+        { name, appearance, cubeType },
         update ? activePreset?.documentId : undefined
       );
 
@@ -306,119 +318,159 @@ export default function CubeControls() {
       aria-label={en ? 'Game controls' : 'Controles da partida'}
       data-cube-controls
     >
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <button className={primaryButtonClass} disabled={disabled} onClick={startNewGame}>
+      <div className="flex flex-wrap items-center justify-center gap-2 mobile:grid mobile:grid-cols-3 mobile:items-stretch mobile:gap-1">
+        <button
+          className={`${primaryButtonClass} ${mainActionClass}`}
+          disabled={disabled || freeMode}
+          onClick={startNewGame}
+        >
+          <Shuffle className="h-4 w-4" aria-hidden="true" />
           {en ? 'New game' : 'Nova partida'}
         </button>
         <button
           type="button"
-          className={`${buttonClass} aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
+          className={`${buttonClass} ${mainActionClass} aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
           disabled={disabled || (!session.paused && isSolved)}
           aria-disabled={session.paused || undefined}
           onClick={solveCube}
         >
+          <WandSparkles className="h-4 w-4" aria-hidden="true" />
           {en ? 'Solve cube' : 'Resolver cubo'}
         </button>
-        {isLocalCubeTest() && (
+        <button
+          type="button"
+          className={`${buttonClass} ${mainActionClass}`}
+          aria-pressed={freeMode}
+          disabled={disabled}
+          onClick={() => {
+            toggleFreeMode();
+            setFeedback(undefined);
+          }}
+        >
+          <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+          {freeMode
+            ? en
+              ? 'Exit free play'
+              : 'Sair do jogo livre'
+            : en
+              ? 'Free play'
+              : 'Jogo livre'}
+        </button>
+        {!freeMode && isLocalCubeTest() && (
           <button
             type="button"
-            className={buttonClass}
+            className={`${buttonClass} ${mainActionClass}`}
             disabled={cubeDisabled || isSolved || !session.hasRankedStart || Boolean(lastAutoSolve)}
             onClick={startDevSolve}
           >
+            <WandSparkles className="h-4 w-4" aria-hidden="true" />
             {en ? 'Solve cube (dev)' : 'Resolver cubo (dev)'}
           </button>
         )}
-        {user && (
+        {!freeMode && user && (
           <button
-            className={buttonClass}
+            className={`${buttonClass} ${mainActionClass}`}
             disabled={disabled || session.devSolved}
             onClick={() => void run(saveGame)}
           >
+            <Save className="h-4 w-4" aria-hidden="true" />
             {en ? 'Save game' : 'Salvar partida'}
           </button>
         )}
-        <span aria-live="polite">
-          {moveCount} {en ? 'moves' : 'movimentos'}
-        </span>
-        <details ref={panelRef} className="group">
-          <summary
-            className={`${buttonClass} inline-flex list-none items-center gap-1 [&::-webkit-details-marker]:hidden`}
-          >
-            <ChevronDown
-              className="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
-              aria-hidden="true"
-            />
-            {en ? 'Games and appearance' : 'Partidas e aparência'}
-          </summary>
-          <div className="absolute left-2 right-2 top-full z-10 box-border max-h-[54vh] overflow-auto rounded-xl border border-solid border-accent bg-surface p-3 text-ink shadow-xl">
-            {!user ? (
-              <div className="flex justify-center pt-2">
-                <GameNotice tone="info">
-                  {en
-                    ? 'Open Account to sign in and save games and presets.'
-                    : 'Abra Conta para entrar e salvar partidas e presets.'}
-                </GameNotice>
-              </div>
-            ) : (
-              <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-                <SavedGames
-                  en={en}
-                  collection={games.data}
-                  loading={games.isLoading}
-                  disabled={disabled}
-                  resumeDisabled={session.paused}
-                  onPageChange={setGamesPage}
-                  onRename={renameGame}
-                  onResume={resumeGame}
-                  onDelete={deleteGame}
-                />
-                <PresetEditor
-                  key={`${session.preset}-${JSON.stringify(session.appearance)}`}
-                  en={en}
-                  appearance={session.appearance}
-                  presets={presets.data}
-                  activePreset={activePreset}
-                  disabled={cubeDisabled}
-                  onSave={savePreset}
-                  onSelect={selectPreset}
-                  onDelete={deletePreset}
-                />
-                <CompletedAttempts
-                  en={en}
-                  collection={attempts.data}
-                  loading={attempts.isLoading}
-                  disabled={disabled}
-                  canRecord={canRecordAttempt}
-                  onPageChange={setAttemptsPage}
-                  onRecord={recordAttempt}
-                  onDelete={deleteAttempt}
-                />
-                {(games.error || presets.error || attempts.error) && (
-                  <div className="flex justify-center pt-2 lg:col-span-2">
-                    <GameNotice tone="error" role="alert">
-                      <span>
-                        {en ? 'Unable to load your data.' : 'Não foi possível carregar seus dados.'}
-                      </span>
-                      <button className={compactButtonClass} onClick={reloadCollections}>
-                        {en ? 'Try again' : 'Tentar novamente'}
-                      </button>
-                    </GameNotice>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </details>
+        {!freeMode && (
+          <span className="sr-only" aria-live="polite">
+            {moveCount} {en ? 'moves' : 'movimentos'}
+          </span>
+        )}
+        {!freeMode && (
+          <details ref={panelRef} className="group">
+            <summary
+              className={`${buttonClass} ${mainActionClass} list-none mobile:box-border mobile:h-full mobile:w-full [&::-webkit-details-marker]:hidden`}
+            >
+              <ChevronDown
+                className="h-4 w-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+              {en ? 'Games and appearance' : 'Partidas e aparência'}
+            </summary>
+            <div className="absolute left-2 right-2 top-full z-10 box-border max-h-[54vh] overflow-auto rounded-xl border border-solid border-accent bg-surface p-3 text-ink shadow-xl">
+              {!user ? (
+                <div className="flex justify-center pt-2">
+                  <GameNotice tone="info">
+                    {en
+                      ? 'Open Account to sign in and save games and presets.'
+                      : 'Abra Conta para entrar e salvar partidas e presets.'}
+                  </GameNotice>
+                </div>
+              ) : (
+                <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+                  <SavedGames
+                    en={en}
+                    collection={games.data}
+                    loading={games.isLoading}
+                    disabled={disabled}
+                    resumeDisabled={session.paused}
+                    onPageChange={setGamesPage}
+                    onRename={renameGame}
+                    onResume={resumeGame}
+                    onDelete={deleteGame}
+                  />
+                  <PresetEditor
+                    key={`${session.preset}-${JSON.stringify(session.appearance)}`}
+                    en={en}
+                    appearance={session.appearance}
+                    presets={presets.data}
+                    activePreset={activePreset}
+                    disabled={cubeDisabled}
+                    onSave={savePreset}
+                    onSelect={selectPreset}
+                    onDelete={deletePreset}
+                  />
+                  <CompletedAttempts
+                    en={en}
+                    collection={attempts.data}
+                    loading={attempts.isLoading}
+                    disabled={disabled}
+                    canRecord={canRecordAttempt}
+                    onPageChange={setAttemptsPage}
+                    onRecord={recordAttempt}
+                    onDelete={deleteAttempt}
+                  />
+                  {(games.error || presets.error || attempts.error) && (
+                    <div className="flex justify-center pt-2 lg:col-span-2">
+                      <GameNotice tone="error" role="alert">
+                        <span>
+                          {en
+                            ? 'Unable to load your data.'
+                            : 'Não foi possível carregar seus dados.'}
+                        </span>
+                        <button className={compactButtonClass} onClick={reloadCollections}>
+                          {en ? 'Try again' : 'Tentar novamente'}
+                        </button>
+                      </GameNotice>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </details>
+        )}
       </div>
-      <GameTimer
-        session={session}
-        en={en}
-        disabled={disabled || session.finished}
-        onTogglePause={togglePause}
-      />
+      {!freeMode && (
+        <GameTimer
+          session={session}
+          en={en}
+          disabled={disabled || session.finished}
+          onTogglePause={togglePause}
+        />
+      )}
       <div className="pointer-events-none absolute left-4 right-4 top-full mt-2 flex max-w-[30rem] flex-col items-start gap-2">
-        {isSolved && !session.finished && !lastAutoSolve && (
+        {freeMode && (
+          <GameNotice tone="info">
+            {en ? 'Free play · practice without recording.' : 'Jogo livre · prática sem registro.'}
+          </GameNotice>
+        )}
+        {!freeMode && isSolved && !session.finished && !lastAutoSolve && (
           <GameNotice tone="info">
             {en
               ? 'Start a new game to scramble the cube.'
@@ -490,4 +542,8 @@ export default function CubeControls() {
       </div>
     </section>
   );
+}
+
+function isRankingQuery(key: unknown) {
+  return typeof key === 'string' && (key === '/ranking' || key.startsWith('/ranking?'));
 }

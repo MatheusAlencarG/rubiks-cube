@@ -27,17 +27,27 @@ export interface UiPreferences {
 }
 
 export const DEFAULT_BINDINGS: KeyboardBindings = {
+  front: 'f',
+  left: 'l',
+  back: 'b',
+  right: 'r',
+  top: 'u',
+  bottom: 'd',
+  viewLeft: 'ArrowLeft',
+  viewRight: 'ArrowRight',
+  viewUp: 'ArrowUp',
+  viewDown: 'ArrowDown',
+  pause: 'p',
+};
+
+const legacyDefaults: KeyboardBindings = {
+  ...DEFAULT_BINDINGS,
   front: 'w',
   left: 'a',
   back: 's',
   right: 'd',
   top: 'q',
   bottom: 'e',
-  viewLeft: 'ArrowLeft',
-  viewRight: 'ArrowRight',
-  viewUp: 'ArrowUp',
-  viewDown: 'ArrowDown',
-  pause: 'p',
 };
 
 export const DARK_COLORS = {
@@ -101,7 +111,12 @@ export function readUiPreferences(value: unknown): UiPreferences {
       : 'pabcdefghijklmnopqrstuvwxyz'.split('').find(key => !used.has(key));
     const upgraded = { ...bindings, pause };
 
-    if (validBindings(upgraded)) result.keyboardBindings = upgraded;
+    if (validBindings(upgraded)) {
+      const usesLegacyDefaults = ACTIONS.every(
+        action => upgraded[action] === legacyDefaults[action]
+      );
+      result.keyboardBindings = usesLegacyDefaults ? { ...DEFAULT_BINDINGS } : upgraded;
+    }
   }
   if (typeof source.hintsEnabled === 'boolean') result.hintsEnabled = source.hintsEnabled;
 

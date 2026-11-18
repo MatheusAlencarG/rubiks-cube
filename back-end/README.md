@@ -37,6 +37,8 @@ npm run develop
 
 Crie o primeiro administrador pelo painel. Administradores do CMS e usuários do aplicativo são contas separadas.
 
+Os atalhos padrão são U/D/L/R/F/B, com Shift para inversos, setas para girar a visualização e P para pausar. Para redefinir os atalhos de todos os perfis do banco **local**, execute `npm run settings:reset-keyboard`. O comando usa o `.env`, salva os valores anteriores em `.tmp/keyboard-bindings-*.json` e altera apenas `keyboardBindings` nas configurações existentes. Perfis sem configurações salvas usam os padrões ao criar suas preferências.
+
 Para produção:
 
 ```sh
@@ -170,6 +172,8 @@ O seed atualiza a descrição antiga e padronizada dos comandos para um texto co
 Execute o seed a partir deste repositório completo. Para uma hospedagem que contém somente a pasta do backend, importe localmente e use as ferramentas de transferência do Strapi para levar o conteúdo ao destino.
 
 O React consome a Content API para tutoriais e dados pessoais. Os JSONs locais são mantidos como fonte do seed e fixtures dos testes. Consulte o [guia do frontend](../front-end/README.md) para configurar a URL, autenticação e persistência do cubo.
+
+Execute `npm run seed:ranking` em `back-end` para cadastrar os perfis de demonstração. O comando usa o MySQL local, cria até 20 perfis com uma tentativa por tamanho de cubo e pode ser repetido sem duplicar o conjunto. As tentativas aparecem no ranking de desenvolvimento.
 
 ## Qualidade e testes
 

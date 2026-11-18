@@ -2,9 +2,9 @@ name: Frontend quality
 
 on:
   push:
-    paths: ['front-end/**', '.editorconfig', '.github/workflows/frontend-quality.yml']
+    paths: ['front-end/**', 'shared/cube-engine/**', '.editorconfig', '.github/workflows/frontend-quality.yml']
   pull_request:
-    paths: ['front-end/**', '.editorconfig', '.github/workflows/frontend-quality.yml']
+    paths: ['front-end/**', 'shared/cube-engine/**', '.editorconfig', '.github/workflows/frontend-quality.yml']
 
 jobs:
   check:

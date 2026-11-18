@@ -18,6 +18,34 @@ test('preserves the layout, theme and tutorial routes', async ({ page }) => {
   }
 });
 
+test('keeps the same viewport-sized panel across all tabs', async ({ page, isMobile }, info) => {
+  if (!isMobile) await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/rubicksCube');
+  const panel = page.locator('.pageContainer');
+  const expected = (await panel.boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(expected.width).toBeCloseTo(viewport.width * (isMobile ? 0.9 : 0.7) + 4, 0);
+  expect(expected.y + expected.height).toBeLessThanOrEqual(viewport.height - 15);
+
+  for (const route of [
+    '/tutorial',
+    '/tutorial/parts',
+    '/tutorial/step/2',
+    '/ranking',
+    '/rubicksCube',
+  ]) {
+    await page.goto(route);
+    await expect.poll(() => panel.boundingBox()).toEqual(expected);
+    expect(
+      await page.locator('html').evaluate(element => element.scrollHeight - element.clientHeight)
+    ).toBeLessThanOrEqual(1);
+  }
+  await expect
+    .poll(() => page.locator('.cube').evaluate(element => element.getBoundingClientRect().width))
+    .toBeGreaterThan(30);
+  await page.screenshot({ path: info.outputPath('shared-panel-layout.png'), fullPage: true });
+});
+
 test('opens settings, switches language and closes the popup', async ({ page }) => {
   await page.goto('/tutorial');
   await page.getByRole('button', { name: /^(configurações|configurations)$/i }).click();
@@ -45,7 +73,7 @@ test('opens the public ranking from the tutorial and shows recorded solve times'
     })
   );
   await page.goto('/tutorial');
-  const command = page.locator('kbd').filter({ hasText: /^W$/ });
+  const command = page.locator('kbd').filter({ hasText: /^F$/ });
   await expect(command).toHaveCSS('font-weight', '700');
   await expect(command).toHaveCSS('color', 'rgb(215, 250, 25)');
 
@@ -75,6 +103,69 @@ test('navigates forward and backward through the tutorial', async ({ page }) => 
   await expect(page).toHaveURL(/\/tutorial\/parts$/);
   await page.getByRole('link', { name: 'Página anterior do tutorial' }).click();
   await expect(page).toHaveURL(/\/tutorial$/);
+});
+
+test('uses inner layers in free play and opens the selected tutorial size', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() =>
+    localStorage.setItem('rubiks.ui.v1', JSON.stringify({ hintsEnabled: true }))
+  );
+  await page.goto('/rubicksCube');
+  await page.getByRole('button', { name: 'Jogo livre', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Nova partida', exact: true })).toBeDisabled();
+  await expect(page.getByRole('timer')).toHaveCount(0);
+  await expect(page.locator('[data-move-counter]')).toHaveCount(0);
+  await expect(page.getByRole('complementary', { name: 'Dica do cubo' })).toBeVisible();
+
+  await page.getByRole('button', { name: '4x4', exact: true }).click();
+  const stickers = page.locator('.cube [data-sticker]');
+  await expect(stickers).toHaveCount(96);
+  const readStickers = () =>
+    stickers.evaluateAll(items => items.map(item => item.getAttribute('data-sticker')));
+  const solved = await readStickers();
+  await page.getByRole('combobox', { name: 'Camada' }).selectOption('2');
+  await page.keyboard.press('f');
+  await expect.poll(readStickers).not.toEqual(solved);
+  await page.getByRole('button', { name: 'Resolver cubo', exact: true }).click();
+  await expect.poll(readStickers).toEqual(solved);
+
+  await page.getByRole('button', { name: '5x5', exact: true }).click();
+  await expect(stickers).toHaveCount(150);
+  await expect(page.getByRole('combobox', { name: 'Camada' }).locator('option')).toHaveCount(3);
+  await page.getByRole('link', { name: 'Abrir tutorial' }).click();
+  await expect(page).toHaveURL(/\/tutorial\/step\/3\?cube=5x5$/);
+  await expect(page.getByRole('heading', { name: 'Tutorial 5x5' })).toBeVisible();
+  await page.getByRole('button', { name: '3x3', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Comandos do Jogo' })).toBeVisible();
+});
+
+test('filters ranking by cube, orders by moves and paginates', async ({ page }) => {
+  await page.route(/\/api\/ranking(?:\?|$)/, route => {
+    const query = new URL(route.request().url()).searchParams;
+    const cubeType = query.get('cubeType') ?? '3x3';
+    const sort = query.get('sort') ?? 'time';
+    const pageNumber = Number(query.get('page') ?? 1);
+    return route.fulfill({
+      json: {
+        data: [
+          {
+            username: `${cubeType}-${sort}-${pageNumber}`,
+            position: (pageNumber - 1) * 10 + 1,
+            durationMs: 1500,
+            moveCount: 20,
+          },
+        ],
+        meta: { pagination: { page: pageNumber, pageCount: 2, total: 11 } },
+      },
+    });
+  });
+  await page.goto('/ranking');
+  await expect(page.getByRole('rowheader', { name: '3x3-time-1' })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Tipo de cubo' }).selectOption('5x5');
+  await page.getByRole('combobox', { name: 'Ordenar por' }).selectOption('moves');
+  await expect(page.getByRole('rowheader', { name: '5x5-moves-1' })).toBeVisible();
+  await page.getByRole('button', { name: 'Próxima', exact: true }).click();
+  await expect(page.getByRole('rowheader', { name: '5x5-moves-2' })).toBeVisible();
 });
 
 test('distinguishes the current tutorial dot in both default themes', async ({ page }) => {
@@ -190,7 +281,7 @@ test('keeps tutorial cards separated when swiping and expanding videos', async (
   const activeTitle = carousel.locator('.swiper-slide-active h3');
   await expect(activeTitle).toBeVisible();
   const formula = carousel.locator('.swiper-slide-active kbd');
-  await expect(formula).toHaveText("D, Q, Q, 'D");
+  await expect(formula).toHaveText("R, U, U, 'R");
   await expect(formula).toHaveCSS('font-weight', '700');
   await expect(formula).toHaveCSS('color', 'rgb(215, 250, 25)');
   const firstTitle = await activeTitle.textContent();
@@ -285,12 +376,17 @@ test('preserves face moves, inverse moves and cube rotation', async ({ page }) =
   await expect(page.locator('.pieceFace')).toHaveCount(156);
   await expect(page.locator('.rubicksCubeContainer')).toHaveCSS('transform-style', 'preserve-3d');
   await page.getByRole('button', { name: 'Nova partida', exact: true }).click();
-  for (const key of ['w', 'a', 's', 'd', 'q', 'e']) {
+  await expect(page.getByRole('button', { name: 'Nova partida', exact: true })).toBeEnabled({
+    timeout: 12000,
+  });
+  for (const key of ['f', 'l', 'b', 'r', 'u', 'd']) {
     const initial = await readCube(page);
     await page.keyboard.press(key);
     await expect.poll(() => readCube(page)).not.toEqual(initial);
+    await expect(page.getByRole('button', { name: 'Nova partida', exact: true })).toBeEnabled();
     await page.keyboard.press(`Shift+${key.toUpperCase()}`);
     await expect.poll(() => readCube(page)).toEqual(initial);
+    await expect(page.getByRole('button', { name: 'Nova partida', exact: true })).toBeEnabled();
   }
   const rotation = await page.locator('.cube').evaluate(cube => cube.getAttribute('style'));
   await page.keyboard.press('ArrowRight');

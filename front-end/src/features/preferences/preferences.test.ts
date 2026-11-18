@@ -8,22 +8,39 @@ import {
 } from './preferences';
 
 test('keyboard controls remain unique when reassigning a used key', () => {
-  const bindings = rebind(DEFAULT_BINDINGS, 'front', 'A');
-  expect(bindings.front).toBe('a');
-  expect(bindings.left).toBe('w');
+  const bindings = rebind(DEFAULT_BINDINGS, 'front', 'L');
+  expect(bindings.front).toBe('l');
+  expect(bindings.left).toBe('f');
   expect(validBindings(bindings)).toBe(true);
-  expect(DEFAULT_BINDINGS.front).toBe('w');
+  expect(DEFAULT_BINDINGS.front).toBe('f');
   expect(rebind(bindings, 'front', 'Escape')).toBe(bindings);
 });
 test('invalid stored preferences fall back to safe defaults', () => {
   const read = readUiPreferences({
     themeMode: 'unknown',
     themePrimaryColor: 'red',
-    keyboardBindings: { ...DEFAULT_BINDINGS, front: 'a' },
+    keyboardBindings: { ...DEFAULT_BINDINGS, front: 'l' },
     hintsEnabled: 'yes',
   });
   expect(read).toEqual(DEFAULT_UI);
   expect(readUiPreferences(null)).toEqual(DEFAULT_UI);
+});
+
+test('upgrades the old factory layout without replacing customized keys', () => {
+  const legacy = {
+    ...DEFAULT_BINDINGS,
+    front: 'w',
+    left: 'a',
+    back: 's',
+    right: 'd',
+    top: 'q',
+    bottom: 'e',
+  };
+  expect(readUiPreferences({ keyboardBindings: legacy }).keyboardBindings).toEqual(
+    DEFAULT_BINDINGS
+  );
+  const customized = { ...legacy, front: 'x' };
+  expect(readUiPreferences({ keyboardBindings: customized }).keyboardBindings).toEqual(customized);
 });
 test('custom colors and hints survive storage and contrasting text remains readable', () => {
   const preferences = readUiPreferences({

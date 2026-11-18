@@ -24,11 +24,11 @@ O idioma muda imediatamente na interface e é sincronizado com `user-settings` q
 
 O menu também oferece temas escuro, claro e personalizado (fundo, painéis, texto e destaque), remapeamento das seis faces e das quatro rotações de visualização e restauração dos atalhos padrão. Para atribuir um comando, foque o campo e pressione uma letra, número ou seta. Uma tecla já usada troca de posição com o comando anterior; Shift continua reservado aos movimentos inversos das faces. A página `/tutorial` mostra sempre os atalhos atuais.
 
-O modo dicas guarda a preferência de ativação. Tema, cores personalizadas, teclado e modo dicas ficam em `localStorage` para visitantes e em `user-settings` para contas autenticadas.
+O modo dicas mostra as teclas das faces, a etapa atual da resolução e um atalho para o tutorial. Tema, cores personalizadas, teclado e modo dicas ficam em `localStorage` para visitantes e em `user-settings` para contas autenticadas.
 
 ## Cubo e persistência
 
-Os controles W/A/S/D/Q/E, Shift para inversos, setas, visual 3D, carrosséis e vídeos continuam disponíveis. Digitar em formulários não move o cubo. Os controles adicionais ficam em **Partidas e aparência**:
+Os atalhos padrão correspondem às faces do menu: **U** (cima), **D** (base), **L** (esquerda), **R** (direita), **F** (frente) e **B** (trás). **Shift** faz o movimento inverso; as setas giram a visualização com animação. O mouse move apenas as camadas, clicando e arrastando uma peça. Digitar em formulários não move o cubo. O cubo se ajusta ao espaço disponível para manter os controles e o menu na tela. Os controles adicionais ficam em **Partidas e aparência**:
 
 - **Salvar partida** cria ou atualiza o mesmo documento, com movimentos, duração, estado lógico, aparência e rotação visual. O tempo começa no primeiro movimento e inclui o tempo transcorrido durante a sessão aberta; retomar preserva o tempo acumulado e continua a contagem no próximo movimento.
 - **Retomar** reconstrói o estado visual salvo imediatamente, sem reproduzir a animação de todo o histórico. Os movimentos anteriores são preservados nos salvamentos seguintes.
@@ -39,8 +39,13 @@ Os controles W/A/S/D/Q/E, Shift para inversos, setas, visual 3D, carrosséis e v
 - Presets permitem editar as seis cores, o tamanho geral e a duração da animação. O arredondamento das peças acompanha a escala do cubo. Aplicar um preset inicia uma nova partida. Partidas já salvas conservam sua aparência original.
 - **Registrar tentativa resolvida** envia o replay ao backend quando o cubo termina resolvido apenas com os comandos do jogador. Tentativas e partidas salvas podem ser consultadas e excluídas pela conta proprietária.
 - **Tentativas concluídas** mostra cinco registros por página. Clique fora de **Partidas e aparência** para fechar o painel.
+- **Jogo livre** abre uma prática separada da partida atual. Durante a prática, o jogo fica sem cronômetro, contador de movimentos e gravação de partidas no Strapi.
+- Os botões no canto inferior do cubo alternam entre **3×3**, **4×4** e **5×5**. Nos cubos maiores, escolha a camada antes de girar. O tutorial permite selecionar os três tamanhos e traz o conteúdo do 3×3.
+- O menu compacto flutua abaixo do cubo, com espaço reservado para não cobrir as peças nem as dicas. Ele traz giros horários e inversos, **Desfazer** e a opção de ocultar os movimentos. Abrir ou fechar o menu mantém o tamanho do painel. Tutorial, cubo e ranking usam as mesmas dimensões de painel, ajustadas à tela. Arrastar uma peça gira a camada; arrastar o fundo não altera a visualização. As setas do teclado giram a visão do cubo.
+- **Nova partida** anima o embaralhamento. **Resolver cubo** reproduz os movimentos inversos do histórico até a solução e mantém a partida marcada como assistida. Sequências automáticas usam até 250 ms por giro. A opção de movimento reduzido do navegador desativa essas animações.
+- **Ranking** lista dez jogadores por página. O filtro seleciona o tamanho do cubo e a ordenação escolhe a melhor tentativa por tempo ou por quantidade de movimentos.
 
-O adaptador usa a ordem URFDLB e o mesmo motor `cubejs-1.3.2` do backend. As posições e classes CSS não são persistidas. Os testes comparam o motor visual com os movimentos canônicos, incluindo inversos, sequências mistas e restauração.
+O 3×3 usa `cubejs-1.3.2`. Os cubos maiores compartilham o motor de camadas em `shared/cube-engine` entre o navegador e o Strapi. O replay usa a ordem URFDLB e restaura o estado lógico antes de renderizar as peças.
 
 ## Organização dos componentes
 

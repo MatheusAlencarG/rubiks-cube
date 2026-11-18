@@ -5,5 +5,12 @@ declare module 'cubejs/lib/cube' {
     asString(): string;
     move(moves: string): Cube;
     isSolved(): boolean;
+    static initSolver(): void;
+    solve(): string;
   }
+}
+
+declare module 'cubejs' {
+  import Cube from 'cubejs/lib/cube';
+  export default Cube;
 }

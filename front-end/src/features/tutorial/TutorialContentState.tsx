@@ -2,6 +2,8 @@ import React, { useContext } from 'react';
 import { buttonClass } from '../../shared/ui/controlStyles';
 import { PreferencesContext } from '../preferences/PreferencesContext';
 import DOMPurify from 'dompurify';
+import { displayKey } from '../preferences/preferences';
+import type { KeyboardAction, KeyboardBindings } from '../preferences/preferences';
 
 const move = "(?:['’]\\s*)?(?:[WASDQE]|🠻)(?:['’])?";
 const tutorialCommands = new RegExp(
@@ -9,7 +11,18 @@ const tutorialCommands = new RegExp(
   'gu'
 );
 
-function highlightTutorialCommands(root: HTMLElement) {
+// Published tutorial formulas use the original WASDQE notation.
+const legacyCommands: Record<string, KeyboardAction> = {
+  W: 'front',
+  A: 'left',
+  S: 'back',
+  D: 'right',
+  Q: 'top',
+  E: 'bottom',
+  '🠻': 'viewDown',
+};
+
+function highlightTutorialCommands(root: HTMLElement, bindings: KeyboardBindings) {
   const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const textNodes: Text[] = [];
   while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
@@ -30,7 +43,9 @@ function highlightTutorialCommands(root: HTMLElement) {
       const end = start + (single ?? sequence).length;
       const command = document.createElement('kbd');
 
-      command.textContent = node.data.slice(start, end);
+      command.textContent = node.data
+        .slice(start, end)
+        .replace(/[WASDQE]|🠻/gu, key => displayKey(bindings[legacyCommands[key]]));
       formatted.append(node.data.slice(offset, start), command);
       offset = end;
     }
@@ -47,6 +62,7 @@ export function RichText({
   value: string;
   highlightMoves?: boolean;
 }) {
+  const { keyboardBindings } = useContext(PreferencesContext).preferences.ui;
   const sanitized = DOMPurify.sanitize(value, {
     ALLOWED_TAGS: ['strong', 'b', 'em', 'i', 'br', 'p', 'ul', 'ol', 'li', 'kbd'],
     ALLOWED_ATTR: [],
@@ -55,7 +71,7 @@ export function RichText({
   const content = document.createElement('div');
   content.append(sanitized);
 
-  if (highlightMoves) highlightTutorialCommands(content);
+  if (highlightMoves) highlightTutorialCommands(content, keyboardBindings);
 
   return (
     <span

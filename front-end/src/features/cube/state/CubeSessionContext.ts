@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import type { Appearance, SavedGame } from '../model/cubeTypes';
+import type { Appearance, CubeType, SavedGame } from '../model/cubeTypes';
+import type { Face } from '@rubiks/cube-engine';
 import type { CubeSession } from '../model/CubeSession';
 
 export interface NewGameOptions {
@@ -19,6 +20,11 @@ interface CubeSessionValue {
   togglePause: () => void;
   loadGame: (game: SavedGame) => void;
   refresh: () => void;
+  selectCubeType: (type: CubeType) => void;
+  toggleFreeMode: () => void;
+  turnLayer: (face: Face, depth: number, inverse: boolean) => void;
+  undoMove: () => void;
+  turnPreview?: { facelets: string; move: string; durationMs?: number; step?: number };
 }
 export const CubeSessionContext = createContext<CubeSessionValue | null>(null);
 

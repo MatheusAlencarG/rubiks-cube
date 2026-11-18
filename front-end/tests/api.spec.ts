@@ -201,6 +201,7 @@ test('loads saved games five at a time and returns to the last available page', 
 
 test('pauses the timer and blocks face turns and view rotation', async ({ page }) => {
   await mockStrapi(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.install();
   await page.goto('/rubicksCube');
 
@@ -214,12 +215,12 @@ test('pauses the timer and blocks face turns and view rotation', async ({ page }
   expect(
     await timer.evaluate(element => parseFloat(getComputedStyle(element).fontSize))
   ).toBeGreaterThanOrEqual(30);
-  await page.keyboard.press('w');
-  await page.keyboard.press('Shift+W');
+  await page.keyboard.press('f');
+  await page.keyboard.press('Shift+F');
   await expect(controls).toContainText('0 movimentos');
   await expect(timer).toHaveText('00:00,0');
   await newGame.click();
-  await page.keyboard.press('w');
+  await page.keyboard.press('f');
   await expect(controls).toContainText('1 movimentos');
   await page.clock.fastForward(1200);
 
@@ -230,7 +231,7 @@ test('pauses the timer and blocks face turns and view rotation', async ({ page }
   await expect(newGame).toBeEnabled();
   const solve = page.getByRole('button', { name: 'Resolver cubo', exact: true });
   await expect(solve).toBeDisabled();
-  await page.keyboard.press('w');
+  await page.keyboard.press('f');
   const warning = controls.getByText('Comando bloqueado. Retome o cronômetro para mover o cubo.');
   await expect(warning).toBeVisible();
   const warningBounds = await warning.boundingBox();
@@ -242,7 +243,7 @@ test('pauses the timer and blocks face turns and view rotation', async ({ page }
   await expect(warning).toBeVisible();
 
   await page.getByRole('heading', { level: 1 }).click();
-  await page.keyboard.press('w');
+  await page.keyboard.press('f');
   await page.keyboard.press('ArrowRight');
   await page.clock.fastForward(3000);
   await expect(timer).toHaveText(elapsed!);
@@ -252,12 +253,12 @@ test('pauses the timer and blocks face turns and view rotation', async ({ page }
   await expect(warning).toBeVisible();
   await page.clock.fastForward(3100);
   await expect(warning).toBeHidden();
-  await page.keyboard.press('w');
+  await page.keyboard.press('f');
   await expect(warning).toBeVisible();
 
   await page.getByRole('button', { name: 'Retomar cronômetro' }).click();
   await page.getByRole('heading', { level: 1 }).click();
-  await page.keyboard.press('w');
+  await page.keyboard.press('f');
   await expect(controls).toContainText('2 movimentos');
   await page.clock.fastForward(1100);
   await expect(timer).not.toHaveText(elapsed!);
@@ -328,6 +329,7 @@ test('celebrates a local dev solve and updates the local ranking', async ({ page
   const devSolve = page.getByRole('button', { name: 'Resolver cubo (dev)', exact: true });
   await expect(devSolve).toBeDisabled();
   await page.getByRole('button', { name: 'Nova partida', exact: true }).click();
+  await expect(devSolve).toBeEnabled({ timeout: 12000 });
   await devSolve.click();
   await expect(page.getByText('Resolução de teste concluída.')).toBeVisible();
   const celebration = page.locator('[data-celebrating="true"]');

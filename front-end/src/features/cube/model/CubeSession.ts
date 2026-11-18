@@ -1,5 +1,12 @@
 import Cube from 'cubejs/lib/cube';
-import type { Appearance, CubeState, GamePayload, Move, SavedGame } from './cubeTypes';
+import {
+  GridCube,
+  engineVersion,
+  inverseMove,
+  makeScramble,
+  trivialStarts,
+} from '@rubiks/cube-engine';
+import type { Appearance, CubeState, CubeType, GamePayload, Move, SavedGame } from './cubeTypes';
 import type { RubiksCube3x3 } from './RubiksCube3x3';
 import type { PieceClassKeys, PieceClassValues, PieceColors } from './visualCubeTypes';
 
@@ -17,43 +24,33 @@ export const DEFAULT_APPEARANCE: Appearance = {
   initialRotationY: -45,
   initialRotationZ: 0,
 };
-const state = (cube: Cube): CubeState => ({
+type LogicalCube = Cube | GridCube;
+const state = (cube: LogicalCube, cubeType: CubeType): CubeState => ({
   version: 1,
-  cubeType: '3x3',
+  cubeType,
   facelets: cube.asString(),
 });
 export const SOLVED = new Cube().asString();
 const AUTO_SOLVE = 'AUTO_SOLVE';
-const scrambleFaces = ['U', 'R', 'F', 'D', 'L', 'B'];
-const turnVariants = ['', "'", '2'];
 const minimumScrambleMoves = 20;
-const trivialStarts = new Set([
-  SOLVED,
-  ...scrambleFaces.flatMap(face =>
-    turnVariants.map(turn => new Cube().move(face + turn).asString())
-  ),
-]);
+const trivialByType = new Map<CubeType, string[]>();
 
-function randomItem<T>(items: T[]): T {
-  return items[Math.floor(Math.random() * items.length)];
+function isTrivial(cubeType: CubeType, facelets: string) {
+  const starts = trivialByType.get(cubeType) ?? trivialStarts(Number(cubeType[0]));
+  trivialByType.set(cubeType, starts);
+  return starts.includes(facelets);
 }
 
-function createScramble() {
-  let previousFace = '';
-
-  return Array.from({ length: minimumScrambleMoves }, () => {
-    const face = randomItem(scrambleFaces.filter(item => item !== previousFace));
-    previousFace = face;
-
-    return face + randomItem(turnVariants);
-  });
+function logicalCube(cubeType: CubeType, facelets?: string): LogicalCube {
+  if (cubeType === '3x3') return facelets ? Cube.fromString(facelets) : new Cube();
+  return new GridCube(Number(cubeType[0]), facelets);
 }
 
 export function countManualMoves(moves: Move[]) {
   return moves.filter(entry => entry.move !== AUTO_SOLVE).length;
 }
 
-export const KEY_MOVES: Record<string, string> = { w: 'F', a: 'L', s: 'B', d: 'R', q: 'U', e: 'D' };
+export const KEY_MOVES: Record<string, string> = { f: 'F', l: 'L', b: 'B', r: 'R', u: 'U', d: 'D' };
 export function keyMove(key: string, inverse: boolean) {
   const move = KEY_MOVES[key.toLowerCase()];
   return move && inverse ? (move.endsWith("'") ? move[0] : `${move}'`) : move;
@@ -117,8 +114,8 @@ export function applyAppearance(cube: RubiksCube3x3, appearance: Appearance) {
 }
 
 export class CubeSession {
-  logical = new Cube();
-  initialState = state(this.logical);
+  logical: LogicalCube;
+  initialState: CubeState;
   moves: Move[] = [];
   appearance: Appearance;
   preset: string | null;
@@ -128,24 +125,33 @@ export class CubeSession {
   finished = false;
   devSolved = false;
   private celebrationPending = false;
+  private freeMoves: string[] = [];
+  private undoableMoves: string[] = [];
   private scramble: string[] | null = null;
   private startedAt: number | null = null;
   private pausedAt: number | null = null;
   private elapsedBase = 0;
-  constructor(appearance: Appearance = DEFAULT_APPEARANCE, preset: string | null = null) {
+  constructor(
+    appearance: Appearance = DEFAULT_APPEARANCE,
+    preset: string | null = null,
+    readonly cubeType: CubeType = '3x3',
+    readonly freeMode = false
+  ) {
     this.appearance = { ...appearance };
     this.preset = preset;
+    this.logical = logicalCube(cubeType);
+    this.initialState = state(this.logical, cubeType);
   }
 
-  static scrambled(appearance: Appearance, preset: string | null) {
-    const session = new CubeSession(appearance, preset);
+  static scrambled(appearance: Appearance, preset: string | null, cubeType: CubeType = '3x3') {
+    const session = new CubeSession(appearance, preset, cubeType);
 
     do {
-      session.scramble = createScramble();
-      session.logical = new Cube().move(session.scramble.join(' '));
-    } while (trivialStarts.has(session.logical.asString()));
+      session.scramble = makeScramble(Number(cubeType[0]), minimumScrambleMoves);
+      session.logical = logicalCube(cubeType).move(session.scramble.join(' '));
+    } while (session.logical.isSolved() || isTrivial(cubeType, session.logical.asString()));
 
-    session.initialState = state(session.logical);
+    session.initialState = state(session.logical, cubeType);
 
     return session;
   }
@@ -154,10 +160,31 @@ export class CubeSession {
     return this.lastAutoSolve !== undefined;
   }
 
+  get canUndo() {
+    return !this.paused && (this.freeMode || !this.finished) && this.undoableMoves.length > 0;
+  }
+
+  get undoMove() {
+    const previous = this.undoableMoves[this.undoableMoves.length - 1];
+    return this.canUndo && previous ? inverseMove(previous) : undefined;
+  }
+
+  get scrambleMoves() {
+    return this.scramble ? [...this.scramble] : [];
+  }
+
+  solutionMoves() {
+    const history = this.freeMode ? this.freeMoves : this.moves.map(entry => entry.move);
+    const reset = history.lastIndexOf(AUTO_SOLVE);
+    const origin = reset < 0 ? this.scrambleMoves : [];
+    return [...origin, ...history.slice(reset + 1)].reverse().map(inverseMove);
+  }
+
   get hasRankedStart() {
     return (
+      !this.freeMode &&
       (this.scramble?.length ?? 0) >= minimumScrambleMoves &&
-      !trivialStarts.has(this.initialState.facelets)
+      !isTrivial(this.cubeType, this.initialState.facelets)
     );
   }
 
@@ -179,7 +206,7 @@ export class CubeSession {
   }
 
   togglePause() {
-    if (this.finished) return;
+    if (this.freeMode || this.finished) return;
 
     const now = performance.now();
     if (this.pausedAt === null) {
@@ -210,11 +237,23 @@ export class CubeSession {
     this.attemptRecorded = false;
   }
 
-  move(move: string) {
-    if (this.paused || this.logical.isSolved()) return false;
+  move(move: string, undo = false) {
+    if (this.paused || (!this.freeMode && this.logical.isSolved())) return false;
+
+    if (this.freeMode) {
+      this.finished = false;
+      this.logical.move(move);
+      this.freeMoves.push(move);
+      if (undo) this.undoableMoves.pop();
+      else this.undoableMoves.push(move);
+      if (this.logical.isSolved()) this.finish(0);
+      return true;
+    }
 
     this.recordAction(move);
     this.logical.move(move);
+    if (undo) this.undoableMoves.pop();
+    else this.undoableMoves.push(move);
     if (this.logical.isSolved() && !this.usedAutoSolve)
       this.finish(this.moves[this.moves.length - 1].atMs);
     return true;
@@ -250,12 +289,10 @@ export class CubeSession {
     }
 
     const elapsedMs = Math.max(1, this.elapsed());
-    const inverse = history
-      .reverse()
-      .map(move => (move.endsWith('2') ? move : move.endsWith("'") ? move[0] : `${move}'`));
+    const inverse = history.reverse().map(inverseMove);
     this.moves.push(...inverse.map(move => ({ move, atMs: elapsedMs })));
     this.devSolved = true;
-    this.logical = new Cube();
+    this.logical = logicalCube(this.cubeType);
     this.finish(elapsedMs);
     return true;
   }
@@ -263,17 +300,19 @@ export class CubeSession {
   autoSolve() {
     if (this.paused || this.logical.isSolved()) return;
 
-    this.recordAction(AUTO_SOLVE);
-    this.logical = new Cube();
+    if (!this.freeMode) this.recordAction(AUTO_SOLVE);
+    this.logical = logicalCube(this.cubeType);
+    this.freeMoves = [];
+    this.undoableMoves = [];
   }
 
   payload(cube: RubiksCube3x3, name: string): GamePayload {
     return {
       name,
-      cubeType: '3x3',
-      engineVersion: 'cubejs-1.3.2',
+      cubeType: this.cubeType,
+      engineVersion: this.cubeType === '3x3' ? 'cubejs-1.3.2' : engineVersion,
       initialState: this.initialState,
-      cubeState: state(this.logical),
+      cubeState: state(this.logical, this.cubeType),
       scramble: this.scramble ? [...this.scramble] : null,
       moves: this.moves.map(entry => ({ ...entry })),
       elapsedMs: this.elapsed(),
@@ -286,19 +325,27 @@ export class CubeSession {
     };
   }
   static load(game: SavedGame) {
-    if (game.engineVersion !== 'cubejs-1.3.2' || game.initialState.version !== 1)
+    const version = game.cubeType === '3x3' ? 'cubejs-1.3.2' : engineVersion;
+    if (game.engineVersion !== version || game.initialState.version !== 1)
       throw new Error('Versão da partida incompatível. / Unsupported game version.');
-    const session = new CubeSession(game.appearanceSnapshot, game.preset?.documentId ?? null);
+    const session = new CubeSession(
+      game.appearanceSnapshot,
+      game.preset?.documentId ?? null,
+      game.cubeType
+    );
     const history = game.moves.map(entry => entry.move);
     const lastAutoSolve = history.lastIndexOf(AUTO_SOLVE);
-    const replayStart =
-      lastAutoSolve < 0 ? Cube.fromString(game.initialState.facelets) : new Cube();
+    const replayStart = logicalCube(
+      game.cubeType,
+      lastAutoSolve < 0 ? game.initialState.facelets : undefined
+    );
     session.logical = replayStart.move(history.slice(lastAutoSolve + 1).join(' '));
     if (session.logical.asString() !== game.cubeState.facelets)
       throw new Error('Partida inconsistente. / Inconsistent game.');
     session.initialState = game.initialState;
     session.scramble = game.scramble ? [...game.scramble] : null;
     session.moves = game.moves.map(entry => ({ ...entry }));
+    session.undoableMoves = history.slice(lastAutoSolve + 1);
     session.elapsedBase = game.elapsedMs;
     session.finished = session.logical.isSolved() && !session.usedAutoSolve && history.length > 0;
     session.documentId = game.documentId;

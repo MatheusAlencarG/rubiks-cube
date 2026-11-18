@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import Cube from 'cubejs';
+import { GridCube, engineVersion, inverseMove } from '@rubiks/cube-engine';
 import {
   appearanceSchema,
   settingsSchema,
@@ -75,13 +76,13 @@ test('validates themes, stored hints preference and unique keyboard controls', (
   );
   const { pause: _pause, ...legacy } = { ...DEFAULT_KEYBOARD_BINDINGS, front: 'p' };
   const upgraded = settingsSchema.parse({ keyboardBindings: legacy }).keyboardBindings;
-  assert.deepEqual(upgraded, { ...legacy, pause: 'b' });
+  assert.deepEqual(upgraded, { ...legacy, pause: 'a' });
   for (const invalid of [
     { themeMode: 'system' },
     { themeSurfaceColor: 'blue' },
     { themeAccentColor: '#zzz000' },
     { hintsEnabled: 'true' },
-    { keyboardBindings: { ...DEFAULT_KEYBOARD_BINDINGS, front: 'a' } },
+    { keyboardBindings: { ...DEFAULT_KEYBOARD_BINDINGS, front: 'l' } },
     { keyboardBindings: { ...DEFAULT_KEYBOARD_BINDINGS, front: 'Escape' } },
     { keyboardBindings: { front: 'x' } },
   ])
@@ -131,6 +132,29 @@ test('rejects non-monotonic, negative and out-of-duration move times', () => {
 test('rejects keyboard commands and a scramble inconsistent with the state', () => {
   assert.throws(() => replay(initial, [{ move: 'W', atMs: 10 }], 1000));
   assert.throws(() => replay(initial, moves, 1000, ['F']));
+});
+
+test('replays ranked 4x4 and 5x5 turns, including internal layers', () => {
+  for (const cubeType of ['4x4', '5x5'] as const) {
+    const size = Number(cubeType[0]);
+    const scramble = Array.from({ length: 20 }, (_, index) =>
+      index % 2 ? (size === 4 ? '2U' : '3U') : 'F'
+    );
+    const initialState = {
+      version: 1 as const,
+      cubeType,
+      facelets: new GridCube(size).move(scramble.join(' ')).asString(),
+    };
+    const moves = [...scramble]
+      .reverse()
+      .map((command, index) => ({ move: inverseMove(command), atMs: 50 * index }));
+    const data = { ...attempt(), cubeType, engineVersion, initialState, scramble, moves };
+    assert.equal(validateAttempt(data).moves.length, 20);
+    assert.throws(() => validateAttempt({ ...data, cubeType: '3x3' }));
+    if (size === 4) {
+      assert.throws(() => validateAttempt({ ...data, moves: [{ move: '3F', atMs: 0 }] }));
+    }
+  }
 });
 
 test('does not accept unfinished attempts or non-positive durations', () => {

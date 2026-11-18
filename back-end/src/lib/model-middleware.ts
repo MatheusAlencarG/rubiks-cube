@@ -144,9 +144,14 @@ export function registerModelValidation(strapi: any) {
       } else if (uid === 'api::cube-preset.cube-preset') {
         if (data.appearance !== undefined)
           merged.appearance = { ...existing?.appearance, ...data.appearance };
-        Object.assign(data, presetSchema.parse(merged));
+        const preset = presetSchema.parse(merged);
+        if (existing && preset.cubeType !== existing.cubeType)
+          throw new ContractError('O tipo de cubo do preset é imutável.');
+        Object.assign(data, preset);
       } else {
         const preset = await ownedPreset(data.preset, existing?.preset);
+        if (preset && preset.cubeType !== (merged.cubeType ?? '3x3'))
+          throw new ContractError('O tipo do preset precisa corresponder ao tipo da partida.');
         if (data.preset !== undefined) data.preset = preset?.documentId ?? null;
         if (action === 'create' && preset)
           merged.appearanceSnapshot = appearanceSchema.parse(preset.appearance);

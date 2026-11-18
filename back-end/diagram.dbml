@@ -10,6 +10,8 @@ Project rubiks_cube {
 
 Enum cube_type {
   "3x3"
+  "4x4"
+  "5x5"
 }
 
 Enum supported_locale {

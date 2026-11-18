@@ -1,31 +1,12 @@
 To do:
 
-- Fazer sistema de dicas. com as seguintes regras:
-  1. Colocar uma imagem de seta girando com o valor da tecla cadastrada na peça do centro, as faces que estõ escondidas fica flutuando do lado mais perto da face respectiva
-  2. Deixar um modal flutuando no canto direto do cubo com o step respectivo que ele está no momento
-  3. Colocar um botão que redireciona para a página do step que o usuário está no momento
+- O mouse nao deve mexer o cubo como inteiro, apenas fazer os movimentos do cubo
 
-- Adicionar um botão nos controles do cubo de "jogo livre", onde vai ter as seguintes regras:
-  1. Nao conta nada no cronometro
-  2. Nao da para iniciar uma nova partida
-  3. Nao salva nada no strapi em geral
-  4. Botao de resolver cubo funciona normal
-  5. contador de movimentos nao fica habilitado
-  6. Sistema de dicas funciona normal nesse modo livre
+- Por algum motivo quando clicamos nas setas, nao temos mais a animacao do cubo por inteiro mexendo, ajustar isso
 
-- Contador de movimentos do cubo fica mais destacado no canto inferior esquerdo
+- com o menu de movimentos em baixo do cubo que adicionamos, ficou com esse scrool que destaquei no print 1 em anexo, precisamos deixar tudo no primeiro scroll, nao pode ficar com scroll
 
-- Adicionar pequenos botões no canto inferior direito com os tipos de cubos, por enquanto adicione os tipos 3x3, 4x4, 5x5
-
-- Fazer os cubos 4x4 e 5x5
-
-- Adicionar os comandos desses cubos novos, as teclas entre os cubos pode ser o mesmo, organizar melhor os comandos no modal de configuraçoes gerais 
-
-- Adicionar os botões de tipos dos cubos na página de tutorial também, o conteúdo de 4x4 e 5x5 pode deixar vazio por enquanto, depois vou pedir para vc popular com algumas regras
-
-- Verificar como o front está interpretando muitos usuários no ranking, sei que mostra 100, mas tem paginação? Caso nao tenha, adicionar essa paginação
-
-- Quero também que 
+- As configuraçõs do teclado padrão deve ser a mesma letra do teclado do menu de movimentos, exemplo, topo que hoje é Q deve ser U, o bottom que hoje é E deve ser D, o Shift deve manter a funcionalidade, os perfis que ja existe no meu banco local, pode alterar todos os comandos default
 
 =============================================
 

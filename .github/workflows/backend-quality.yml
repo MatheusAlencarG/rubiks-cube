@@ -2,9 +2,9 @@ name: Backend quality
 
 on:
   push:
-    paths: ['back-end/**', '.github/workflows/backend-quality.yml']
+    paths: ['back-end/**', 'shared/cube-engine/**', '.github/workflows/backend-quality.yml']
   pull_request:
-    paths: ['back-end/**', '.github/workflows/backend-quality.yml']
+    paths: ['back-end/**', 'shared/cube-engine/**', '.github/workflows/backend-quality.yml']
 
 jobs:
   check:

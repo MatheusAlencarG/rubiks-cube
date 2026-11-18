@@ -5,7 +5,7 @@ import { TutorialNavigationContext } from '../features/tutorial/TutorialNavigati
 import { PreferencesContext } from '../features/preferences/PreferencesContext';
 
 const linkClass =
-  'headerLinkContainer flex min-w-0 flex-1 items-center justify-center rounded-[10px] border border-solid px-1 py-[13px] text-center capitalize no-underline transition-colors duration-150 hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'headerLinkContainer flex min-w-0 flex-1 items-center justify-center rounded-[10px] border border-solid px-1 py-[13px] text-center capitalize no-underline transition-colors duration-150 hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent mobile:py-2';
 const selectedLinkClass =
   'active border-accent bg-accent text-[19px] font-bold text-on-accent mobile:text-[15px]';
 const inactiveLinkClass =
@@ -16,7 +16,7 @@ function AppHeader() {
   const { allLanguages, currentLanguage } = useContext(PreferencesContext).language;
   const { pathname } = useLocation();
 
-  const tutorialPath = pageState.listOfPages[pageState.currentPageIndex] ?? '/tutorial';
+  const { tutorialPath } = pageState;
   const { tabOne, tabTwo } = allLanguages[currentLanguage].global;
   const tabs = [
     {
@@ -37,7 +37,7 @@ function AppHeader() {
   return (
     <nav
       aria-label={currentLanguage === 'en-us' ? 'Main navigation' : 'Navegação principal'}
-      className="headerContainer z-[1] box-border flex w-full gap-2 p-2"
+      className="headerContainer z-[1] box-border flex w-full shrink-0 gap-2 p-2 mobile:py-1"
     >
       {tabs.map(tab => (
         <Link

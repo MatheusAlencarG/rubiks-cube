@@ -1,10 +1,14 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { Trophy } from 'lucide-react';
 import useSWR from 'swr';
 
 import { PreferencesContext } from '../preferences/PreferencesContext';
 import { api } from '../../shared/api/strapiClient';
-import { buttonClass } from '../../shared/ui/controlStyles';
+import { buttonClass, inputClass } from '../../shared/ui/controlStyles';
+import type { Collection } from '../../shared/api/types';
+import { cubeTypes } from '@rubiks/cube-engine';
+import type { CubeType } from '@rubiks/cube-engine';
+import CollectionPagination from '../cube/components/CollectionPagination';
 
 interface RankingEntry {
   position: number;
@@ -16,8 +20,15 @@ interface RankingEntry {
 export default function RankingPage() {
   const { currentLanguage } = useContext(PreferencesContext).language;
   const en = currentLanguage === 'en-us';
-  const { data, error, isLoading, mutate } = useSWR('/ranking', route =>
-    api<{ data: RankingEntry[] }>(route)
+  const [cubeType, setCubeType] = useState<CubeType>('3x3');
+  const [sort, setSort] = useState<'time' | 'moves'>('time');
+  const [page, setPage] = useState(1);
+  const route =
+    cubeType === '3x3' && sort === 'time' && page === 1
+      ? '/ranking'
+      : `/ranking?cubeType=${cubeType}&sort=${sort}&page=${page}`;
+  const { data, error, isLoading, mutate } = useSWR(route, key =>
+    api<Collection<RankingEntry>>(key)
   );
   const players = data?.data ?? [];
 
@@ -31,10 +42,44 @@ export default function RankingPage() {
           </h2>
           <p className="mb-0 text-sm text-muted-ink">
             {en
-              ? 'Best eligible time per player on the 3×3 cube.'
-              : 'Melhor tempo elegível por jogador no cubo 3×3.'}
+              ? 'Best eligible attempt per player for the selected cube.'
+              : 'Melhor tentativa elegível por jogador para o cubo selecionado.'}
           </p>
         </header>
+
+        <div className="grid grid-cols-2 gap-3 text-sm">
+          <label className="space-y-1">
+            <span>{en ? 'Cube type' : 'Tipo de cubo'}</span>
+            <select
+              className={inputClass}
+              value={cubeType}
+              onChange={event => {
+                setCubeType(event.target.value as CubeType);
+                setPage(1);
+              }}
+            >
+              {cubeTypes.map(type => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-1">
+            <span>{en ? 'Sort by' : 'Ordenar por'}</span>
+            <select
+              className={inputClass}
+              value={sort}
+              onChange={event => {
+                setSort(event.target.value === 'moves' ? 'moves' : 'time');
+                setPage(1);
+              }}
+            >
+              <option value="time">{en ? 'Time' : 'Tempo'}</option>
+              <option value="moves">{en ? 'Moves' : 'Movimentos'}</option>
+            </select>
+          </label>
+        </div>
 
         {error && (
           <div className="rounded-xl border border-solid border-detail bg-canvas p-4 text-center text-on-canvas">
@@ -59,6 +104,14 @@ export default function RankingPage() {
           </p>
         )}
         {players.length > 0 && <RankingTable players={players} en={en} />}
+        <CollectionPagination
+          en={en}
+          label={en ? 'Ranking pages' : 'Páginas do ranking'}
+          page={page}
+          pageCount={Math.max(page, data?.meta?.pagination.pageCount ?? 1)}
+          disabled={isLoading}
+          onPageChange={setPage}
+        />
       </div>
     </section>
   );

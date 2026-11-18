@@ -1,4 +1,6 @@
 import type { Document } from '../../../shared/api/types';
+import type { CubeType } from '@rubiks/cube-engine';
+export type { CubeType } from '@rubiks/cube-engine';
 
 export interface Appearance {
   frontColor: string;
@@ -16,13 +18,13 @@ export interface Appearance {
 }
 export interface Preset extends Document {
   name: string;
-  cubeType: '3x3';
+  cubeType: CubeType;
   appearance: Appearance;
 }
 
 export interface CubeState {
   version: 1;
-  cubeType: '3x3';
+  cubeType: CubeType;
   facelets: string;
 }
 export interface Move {
@@ -30,8 +32,8 @@ export interface Move {
   atMs: number;
 }
 export interface GamePayload {
-  cubeType: '3x3';
-  engineVersion: 'cubejs-1.3.2';
+  cubeType: CubeType;
+  engineVersion: 'cubejs-1.3.2' | 'grid-cube-1';
   initialState: CubeState;
   cubeState: CubeState;
   scramble?: string[] | null;

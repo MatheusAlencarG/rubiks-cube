@@ -1,9 +1,9 @@
 name: Frontend + Strapi integration
 on:
   push:
-    paths: ['front-end/**', 'back-end/**', '.github/workflows/fullstack-quality.yml']
+    paths: ['front-end/**', 'back-end/**', 'shared/cube-engine/**', '.github/workflows/fullstack-quality.yml']
   pull_request:
-    paths: ['front-end/**', 'back-end/**', '.github/workflows/fullstack-quality.yml']
+    paths: ['front-end/**', 'back-end/**', 'shared/cube-engine/**', '.github/workflows/fullstack-quality.yml']
 jobs:
   integration:
     runs-on: ubuntu-latest

@@ -14,6 +14,15 @@ import {
   ThemeMode,
 } from './preferences';
 
+const shortcutGroups = [
+  {
+    label: ['Giros das faces · 3x3, 4x4 e 5x5', 'Face turns · 3x3, 4x4 and 5x5'],
+    actions: ACTIONS.slice(0, 6),
+  },
+  { label: ['Visualização', 'View'], actions: ACTIONS.slice(6, 10) },
+  { label: ['Cronômetro', 'Timer'], actions: ACTIONS.slice(10) },
+];
+
 export default function PreferenceSections() {
   const {
     language: { currentLanguage },
@@ -111,26 +120,36 @@ export default function PreferenceSections() {
       <SettingsSection title={en ? 'Keyboard controls' : 'Comandos do teclado'} icon={Keyboard}>
         <p>
           {en
-            ? 'Focus a field and press a letter, number or arrow key. Shift remains the inverse modifier. Assigning a used key swaps the two controls.'
-            : 'Selecione um campo e pressione uma letra, número ou seta. Shift continua invertendo os movimentos. Teclas já utilizadas são trocadas entre os dois comandos.'}
+            ? 'Choose a field and press a key. Shift reverses a turn. On 4x4 and 5x5, select the layer on the game screen before using the same face shortcuts.'
+            : 'Selecione um campo e pressione uma tecla. Shift inverte o giro. No 4x4 e no 5x5, escolha a camada na tela do jogo e use os mesmos atalhos de face.'}
         </p>
-        <div className="grid grid-cols-2 gap-3 mobile:grid-cols-1">
-          {ACTIONS.map(action => {
-            const label = actionLabel(action, en);
+        <div className="space-y-3">
+          {shortcutGroups.map(({ label, actions }) => (
+            <fieldset
+              key={label[0]}
+              className="m-0 min-w-0 rounded-lg border border-solid border-detail p-3"
+            >
+              <legend className="px-1 font-semibold">{label[en ? 1 : 0]}</legend>
+              <div className="grid grid-cols-2 gap-3 mobile:grid-cols-1">
+                {actions.map(action => {
+                  const label = actionLabel(action, en);
 
-            return (
-              <label key={action}>
-                {label}
-                <input
-                  className={`${inputClass} text-center`}
-                  readOnly
-                  aria-label={label}
-                  value={displayKey(ui.keyboardBindings[action])}
-                  onKeyDown={event => assignShortcut(action, event)}
-                />
-              </label>
-            );
-          })}
+                  return (
+                    <label key={action}>
+                      {label}
+                      <input
+                        className={`${inputClass} text-center`}
+                        readOnly
+                        aria-label={label}
+                        value={displayKey(ui.keyboardBindings[action])}
+                        onKeyDown={event => assignShortcut(action, event)}
+                      />
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
         </div>
         {keyError && <p role="alert">{keyError}</p>}
         <button className={`${buttonClass} mt-3`} onClick={resetShortcuts}>
@@ -148,8 +167,8 @@ export default function PreferenceSections() {
         </label>
         <p>
           {en
-            ? 'Preference saved. The hints system will be available in a future update.'
-            : 'Preferência guardada. O sistema de dicas será disponibilizado em uma próxima atualização.'}
+            ? 'Shows the face shortcuts and the current tutorial step next to the cube.'
+            : 'Mostra os atalhos de face e a etapa atual do tutorial ao lado do cubo.'}
         </p>
       </SettingsSection>
     </>

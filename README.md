@@ -1,6 +1,6 @@
 # Rubik's Cube
 
-Aplicação web para aprender a resolver um cubo mágico 3×3 e praticar com um cubo interativo no navegador. O projeto combina tutoriais com imagens e vídeos, explicações das peças e movimentos controlados pelo teclado, com conteúdo em português e inglês.
+Aplicação web para aprender a resolver um cubo mágico 3×3 e praticar com cubos interativos 3×3, 4×4 e 5×5 no navegador. O tutorial 3×3 combina imagens, vídeos, explicações das peças e movimentos controlados pelo teclado, com conteúdo em português e inglês.
 
 A interface utiliza **React + TypeScript + Tailwind CSS**, com o pipeline existente do Create React App. O backend utiliza **Strapi 5 + MySQL**, com autenticação, conteúdo traduzido e dados pessoais protegidos por proprietário.
 
@@ -10,7 +10,7 @@ A interface utiliza **React + TypeScript + Tailwind CSS**, com o pipeline existe
 | -------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
 | Frontend       | React 18, TypeScript, Tailwind 3 e integração com Strapi via SWR                           | Configurar os ambientes de publicação                 |
 | Interface      | Estilos Tailwind nos componentes TSX e transformações 3D dinâmicas                         | Preservar as convenções visuais nos novos componentes |
-| Cubo           | Simulação 3×3, presets, salvar/retomar e tentativas com replay validado                    | Evoluir os recursos de prática                        |
+| Cubo           | Simulação 3×3, 4×4 e 5×5, jogo livre, presets e tentativas com replay validado             | Preencher os tutoriais dos cubos maiores              |
 | Tutoriais      | Conteúdo publicado, mídias e navegação lidos do CMS nos dois idiomas                       | Editar e publicar conteúdo pelo painel                |
 | Backend        | Strapi 5, Users & Permissions e dados pessoais conectados à interface                      | Configurar a hospedagem                               |
 | Banco de dados | Modelos do DBML implementados no Strapi com MySQL                                          | Configurar as credenciais do ambiente de uso          |
@@ -22,7 +22,8 @@ O frontend consome o Strapi para tutoriais, preferências, presets, partidas e t
 
 ## Funcionalidades atuais
 
-- Cubo mágico 3×3 renderizado com transformações CSS em três dimensões.
+- Cubos 3×3, 4×4 e 5×5 renderizados em CSS 3D, com jogo livre e dicas opcionais.
+- Ranking paginado por tipo de cubo, ordenado por tempo ou movimentos.
 - Movimentos das faces e rotação visual do cubo por teclado.
 - Tutorial introdutório sobre os comandos.
 - Explicações sobre nomes e posições das peças.
@@ -30,7 +31,7 @@ O frontend consome o Strapi para tutoriais, preferências, presets, partidas e t
 - Alternância de idioma entre português e inglês.
 - Navegação entre as páginas com React Router.
 - Cadastro, login, logout e sincronização do idioma por usuário.
-- Temas escuro, claro e personalizado, atalhos de teclado configuráveis e preferência ON/OFF para o futuro modo dicas.
+- Temas escuro, claro e personalizado, atalhos de teclado configuráveis e dicas de resolução opcionais.
 - Presets de aparência, partidas salvas para retomar e histórico de tentativas resolvidas.
 
 ### Rotas do frontend
@@ -49,12 +50,12 @@ Na página do cubo interativo, os atalhos de fábrica são os seguintes. Eles po
 
 | Tecla                   | Movimento                 |
 | ----------------------- | ------------------------- |
-| `W`                     | Face frontal              |
-| `A`                     | Face esquerda             |
-| `S`                     | Face traseira             |
-| `D`                     | Face direita              |
-| `Q`                     | Face superior             |
-| `E`                     | Face inferior             |
+| `F`                     | Face frontal              |
+| `L`                     | Face esquerda             |
+| `B`                     | Face traseira             |
+| `R`                     | Face direita              |
+| `U`                     | Face superior             |
+| `D`                     | Face inferior             |
 | `Shift` + tecla da face | Movimento inverso da face |
 | Setas direcionais       | Rotação visual do cubo    |
 

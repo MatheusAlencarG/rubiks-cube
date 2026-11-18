@@ -9,6 +9,7 @@ import {
   SOLVED,
 } from './CubeSession';
 import type { SavedGame } from './cubeTypes';
+import { GridCube } from '@rubiks/cube-engine';
 
 function readVisual(cube: ReturnType<typeof createRubiksCube3x3>) {
   const letters: Record<string, string> = {
@@ -27,13 +28,47 @@ function readVisual(cube: ReturnType<typeof createRubiksCube3x3>) {
 }
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
+
+test('undo appends inverse turns while preserving a saved history prefix', () => {
+  const cube = createRubiksCube3x3();
+  const session = CubeSession.scrambled(DEFAULT_APPEARANCE, null);
+  const start = session.logical.asString();
+  session.move('F');
+  const saved: SavedGame = { ...session.payload(cube, 'Undo'), documentId: 'undo', preset: null };
+  const restored = CubeSession.load(saved);
+  restored.move(restored.undoMove!, true);
+  expect(restored.logical.asString()).toBe(start);
+  expect(restored.moves.slice(0, 1)).toEqual(saved.moves);
+  expect(restored.moves[1].move).toBe("F'");
+  expect(restored.canUndo).toBe(false);
+});
+
+test.each(['3x3', '4x4', '5x5'] as const)(
+  'automatic sequence solves %s including free practice history',
+  cubeType => {
+    const session = CubeSession.scrambled(DEFAULT_APPEARANCE, null, cubeType);
+    session.move('F');
+    const logical = new GridCube(Number(cubeType[0]), session.logical.asString());
+    logical.move(session.solutionMoves().join(' '));
+    expect(logical.isSolved()).toBe(true);
+
+    const free = new CubeSession(DEFAULT_APPEARANCE, null, cubeType, true);
+    free.move('R');
+    free.move(cubeType === '3x3' ? 'U' : '2U');
+    free.move(free.undoMove!, true);
+    const practice = new GridCube(Number(cubeType[0]), free.logical.asString());
+    expect(practice.move(free.solutionMoves().join(' ')).isSolved()).toBe(true);
+    expect(free.moves).toEqual([]);
+    expect(free.elapsed()).toBe(0);
+  }
+);
 const controls = [
-  ['w', 'frontPiecesMovement'],
-  ['a', 'leftPiecesMovement'],
-  ['s', 'backPiecesMovement'],
-  ['d', 'rightPiecesMovement'],
-  ['q', 'topPiecesMovement'],
-  ['e', 'bottomPiecesMovement'],
+  ['f', 'frontPiecesMovement'],
+  ['l', 'leftPiecesMovement'],
+  ['b', 'backPiecesMovement'],
+  ['r', 'rightPiecesMovement'],
+  ['u', 'topPiecesMovement'],
+  ['d', 'bottomPiecesMovement'],
 ] as const;
 test.each(controls)(
   'visual control %s matches the canonical state including inverse moves',

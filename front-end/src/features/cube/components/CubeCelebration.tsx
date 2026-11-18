@@ -46,13 +46,12 @@ export default function CubeCelebration({
     });
 
     const replica = visual.cloneNode(true) as HTMLElement;
-    replica.style.height = '100%';
     flight.append(replica);
     overlay.append(flight);
     overlay.dataset.celebrating = 'true';
     source.style.visibility = 'hidden';
 
-    const atCenter = `translate(${x}px, ${y}px) scale(${scale})`;
+    const atCenter = `translate(${x}px, ${y}px) scale3d(${scale}, ${scale}, ${scale})`;
     const animation = flight.animate(
       [
         { transform: 'none' },

@@ -55,7 +55,7 @@ test('real Strapi: account, language, saved game, replay, attempts, presets and 
   await expect(page.getByRole('button', { name: 'Save game', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'New game', exact: true }).click();
   await blur(page);
-  await page.keyboard.press('w');
+  await page.keyboard.press('f');
   await expect(page.getByRole('button', { name: 'Save game', exact: true })).toBeEnabled();
   const savedColors = await colors(page);
   const saveResponse = page.waitForResponse(
@@ -82,9 +82,9 @@ test('real Strapi: account, language, saved game, replay, attempts, presets and 
 
   await page.getByText('Games and appearance', { exact: true }).click();
   await blur(page);
-  await page.keyboard.press('Shift+W');
+  await page.keyboard.press('Shift+F');
   await expect(page.getByRole('button', { name: 'Save game', exact: true })).toBeEnabled();
-  const keys: Record<string, string> = { U: 'q', R: 'd', F: 'w', D: 'e', L: 'a', B: 's' };
+  const keys: Record<string, string> = { U: 'u', R: 'r', F: 'f', D: 'd', L: 'l', B: 'b' };
   for (const move of [...game.scramble].reverse()) {
     const key = keys[move[0]];
     const inverse = move.length === 1 ? `Shift+${key.toUpperCase()}` : key;
@@ -304,5 +304,29 @@ test('real Strapi: account, language, saved game, replay, attempts, presets and 
   await page.getByRole('button', { name: 'Solve cube (dev)', exact: true }).click();
   expect((await devAttempt).status()).toBe(201);
   await page.getByRole('link', { name: 'Ranking', exact: true }).click();
+  await expect(page.getByRole('rowheader', { name: `${username}b`, exact: true })).toBeVisible();
+
+  await page.getByRole('link', { name: "rubick's cube", exact: true }).click();
+  await page.getByRole('button', { name: '4x4', exact: true }).click();
+  await page.getByRole('button', { name: 'New game', exact: true }).click();
+  const largeSave = page.waitForResponse(
+    response =>
+      response.url().endsWith('/api/saved-games') && response.request().method() === 'POST'
+  );
+  await page.getByRole('button', { name: 'Save game', exact: true }).click();
+  const savedLargeCube = await largeSave;
+  expect(savedLargeCube.status()).toBe(201);
+  const largeGame = (await savedLargeCube.json()).data;
+  expect(largeGame.cubeType).toBe('4x4');
+  expect(largeGame.initialState.facelets).toHaveLength(96);
+
+  const largeAttempt = page.waitForResponse(
+    response =>
+      response.url().endsWith('/api/solve-attempts/dev') && response.request().method() === 'POST'
+  );
+  await page.getByRole('button', { name: 'Solve cube (dev)', exact: true }).click();
+  expect((await largeAttempt).status()).toBe(201);
+  await page.getByRole('link', { name: 'Ranking', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Cube type', exact: true }).selectOption('4x4');
   await expect(page.getByRole('rowheader', { name: `${username}b`, exact: true })).toBeVisible();
 });

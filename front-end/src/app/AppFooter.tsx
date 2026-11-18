@@ -45,12 +45,14 @@ function PageArrow({
 function AppFooter() {
   const { pageState } = useContext(TutorialNavigationContext);
   const { currentLanguage } = useContext(PreferencesContext).language;
-  const { pathname } = useLocation();
-  const isTutorial = pathname === '/' || pathname.startsWith('/tutorial');
+  const { pathname, search } = useLocation();
+  const size = new URLSearchParams(search).get('cube');
+  const isTutorial =
+    (pathname === '/' || pathname.startsWith('/tutorial')) && size !== '4x4' && size !== '5x5';
   const en = currentLanguage === 'en-us';
 
   return (
-    <div className="footerContainer box-border flex w-full flex-col items-center px-2">
+    <div className="footerContainer box-border flex w-full shrink-0 flex-col items-center px-2">
       {isTutorial && (
         <nav
           aria-label={en ? 'Tutorial pages' : 'Páginas do tutorial'}
@@ -90,7 +92,7 @@ function AppFooter() {
           />
         </nav>
       )}
-      <p className="copyrightText w-full text-center text-[10px] text-muted-ink">
+      <p className="copyrightText my-1 w-full text-center text-[10px] text-muted-ink">
         © Matheus Alencar Garcia
       </p>
     </div>

@@ -76,8 +76,11 @@ test('themes, custom palette, bindings and hints preference survive reload for v
   await page.getByLabel('Modo dicas', { exact: true }).check();
   await page.getByRole('button', { name: /^(fechar configurações|close settings)$/i }).click();
   await page.getByRole('button', { name: 'Nova partida', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Nova partida', exact: true })).toBeEnabled({
+    timeout: 12000,
+  });
   await page.locator('body').click({ position: { x: 3, y: 3 } });
-  await page.keyboard.press('w');
+  await page.keyboard.press('f');
   await expect(page.getByLabel('Controles da partida')).toContainText('0 movimentos');
   await page.keyboard.press('x');
   await expect(page.getByLabel('Controles da partida')).toContainText('1 movimentos');
@@ -90,7 +93,7 @@ test('themes, custom palette, bindings and hints preference survive reload for v
   await expect(page.getByLabel('Modo dicas', { exact: true })).toBeChecked();
   await page.getByRole('button', { name: /^Comandos do teclado/ }).click();
   await page.getByRole('button', { name: 'Restaurar comandos padrão', exact: true }).click();
-  await expect(page.getByLabel('Face frontal', { exact: true })).toHaveValue('W');
+  await expect(page.getByLabel('Face frontal', { exact: true })).toHaveValue('F');
 });
 
 test('settings sections show icons and animate both opening and closing', async ({ page }) => {

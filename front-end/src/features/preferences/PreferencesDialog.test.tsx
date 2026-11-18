@@ -61,5 +61,5 @@ test('theme and hints preferences are stored for visitors', () => {
   const stored = JSON.parse(localStorage.getItem('rubiks.ui.v1')!);
   expect(stored.themeMode).toBe('light');
   expect(stored.hintsEnabled).toBe(true);
-  expect(screen.getByText(/O sistema de dicas será disponibilizado/)).toBeInTheDocument();
+  expect(screen.getByText(/Mostra os atalhos de face/)).toBeInTheDocument();
 });

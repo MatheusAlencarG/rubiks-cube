@@ -1,4 +1,5 @@
 import Cube from 'cubejs';
+import { GridCube, engineVersion, parseTurn, trivialStarts } from '@rubiks/cube-engine';
 import { z } from 'zod';
 
 export const ENGINE_VERSION = 'cubejs-1.3.2';
@@ -14,12 +15,13 @@ export const TRIVIAL_STARTS = [
 const move = z
   .string()
   .regex(
-    /^[URFDLB](2|')?$/,
+    /^[23]?[URFDLB](2|')?$/,
     'Use movimentos canônicos: U, R, F, D, L, B, com 2 ou apóstrofo opcionais.'
   );
 const color = z.string().regex(/^#[0-9a-f]{6}$/i, 'Use uma cor hexadecimal #RRGGBB.');
 const elapsed = z.number().int().min(0).max(MAX_DURATION);
-const cubeType = z.literal('3x3').default('3x3');
+const supportedCubeType = z.enum(['3x3', '4x4', '5x5']);
+const cubeType = supportedCubeType.default('3x3');
 const datetime = z.string().datetime({ offset: true });
 
 export const appearanceSchema = z.object({
@@ -39,12 +41,12 @@ export const appearanceSchema = z.object({
 
 const keyboardKey = z.string().regex(/^(?:[a-z0-9]|Arrow(?:Left|Right|Up|Down))$/);
 export const DEFAULT_KEYBOARD_BINDINGS = {
-  front: 'w',
-  left: 'a',
-  back: 's',
-  right: 'd',
-  top: 'q',
-  bottom: 'e',
+  front: 'f',
+  left: 'l',
+  back: 'b',
+  right: 'r',
+  top: 'u',
+  bottom: 'd',
   viewLeft: 'ArrowLeft',
   viewRight: 'ArrowRight',
   viewUp: 'ArrowUp',
@@ -99,10 +101,14 @@ export const presetSchema = z.object({
 export const cubeStateSchema = z
   .object({
     version: z.literal(1),
-    cubeType: z.literal('3x3'),
-    facelets: z.string().regex(/^[URFDLB]{54}$/),
+    cubeType: supportedCubeType,
+    facelets: z
+      .string()
+      .regex(/^[URFDLB]+$/)
+      .max(150),
   })
-  .strict();
+  .strict()
+  .refine(state => state.facelets.length === 6 * Number(state.cubeType[0]) ** 2);
 
 const AUTO_SOLVE = 'AUTO_SOLVE';
 const moveEntry = z.object({ move, atMs: elapsed }).strict();
@@ -116,7 +122,7 @@ export const attemptSchema = z.object({
   cubeType,
   durationMs: elapsed.refine(value => value > 0, 'A duração deve ser positiva.'),
   completedAt: datetime,
-  engineVersion: z.literal(ENGINE_VERSION),
+  engineVersion: z.enum([ENGINE_VERSION, engineVersion]),
   initialState: cubeStateSchema,
   scramble: scrambleSchema,
   moves: movesSchema.min(1),
@@ -127,7 +133,7 @@ export const savedGameSchema = z.object({
   name: z.string().trim().min(1).max(80),
   cubeType,
   elapsedMs: elapsed.default(0),
-  engineVersion: z.literal(ENGINE_VERSION),
+  engineVersion: z.enum([ENGINE_VERSION, engineVersion]),
   initialState: cubeStateSchema,
   cubeState: cubeStateSchema,
   scramble: scrambleSchema,
@@ -209,6 +215,14 @@ function isPermutation(values: number[], size: number) {
 export function parseCubeState(input: unknown) {
   const state = cubeStateSchema.parse(input);
   const faces = 'URFDLB';
+  const size = Number(state.cubeType[0]);
+  if (size !== 3) {
+    if ([...faces].some(face => state.facelets.split(face).length !== size * size + 1)) {
+      throw new ContractError('O estado possui uma distribuição inválida de adesivos.');
+    }
+    return new GridCube(size, state.facelets);
+  }
+
   for (let i = 0; i < faces.length; i++) {
     if (
       [...state.facelets].filter(face => face === faces[i]).length !== 9 ||
@@ -243,7 +257,10 @@ export function replay(
   scramble?: unknown,
   allowAutoSolve = false
 ) {
-  const cube = parseCubeState(initialState);
+  const state = cubeStateSchema.parse(initialState);
+  const size = Number(state.cubeType[0]);
+  const cube = parseCubeState(state);
+  const fresh = () => (size === 3 ? new Cube() : new GridCube(size));
   const moves = (allowAutoSolve ? savedMovesSchema : movesSchema).parse(movesInput);
   let previous = 0;
   let replayFrom = 0;
@@ -254,16 +271,20 @@ export function replay(
     }
     previous = entry.atMs;
     if (entry.move === AUTO_SOLVE) replayFrom = index + 1;
+    else assertTurn(size, entry.move);
   }
 
   if (scramble != null) {
     const sequence = z.array(move).max(1000).parse(scramble);
-    if (new Cube().move(sequence.join(' ')).asString() !== cube.asString()) {
+    for (const command of sequence) assertTurn(size, command);
+    if (fresh().move(sequence.join(' ')).asString() !== cube.asString()) {
       throw new ContractError('O embaralhamento não corresponde ao estado inicial.');
     }
+  } else if (size !== 3 && cube.asString() !== fresh().asString()) {
+    throw new ContractError('O estado inicial precisa de um embaralhamento válido.');
   }
 
-  const replayStart = replayFrom === 0 ? cube : new Cube();
+  const replayStart = replayFrom === 0 ? cube : fresh();
   return replayStart.move(
     moves
       .slice(replayFrom)
@@ -272,11 +293,38 @@ export function replay(
   );
 }
 
+function assertTurn(size: number, move: string) {
+  try {
+    parseTurn(size, move);
+  } catch {
+    throw new ContractError('Camada ou movimento inválido para o tipo de cubo.');
+  }
+}
+
+function assertGameType(input: {
+  cubeType: z.infer<typeof supportedCubeType>;
+  engineVersion: string;
+  initialState: z.infer<typeof cubeStateSchema>;
+}) {
+  const expectedEngine = input.cubeType === '3x3' ? ENGINE_VERSION : engineVersion;
+  if (input.initialState.cubeType !== input.cubeType || input.engineVersion !== expectedEngine) {
+    throw new ContractError('O tipo de cubo e a versão do motor precisam corresponder à partida.');
+  }
+}
+
+const rankedStarts = new Map([
+  ['3x3', TRIVIAL_STARTS],
+  ['4x4', trivialStarts(4)],
+  ['5x5', trivialStarts(5)],
+]);
+
 export function validateAttempt(input: unknown) {
   const parsed = attemptSchema.parse(input);
+  assertGameType(parsed);
   if (
     (parsed.scramble?.length ?? 0) < MIN_RANKED_SCRAMBLE_MOVES ||
-    TRIVIAL_STARTS.includes(parsed.initialState.facelets)
+    rankedStarts.get(parsed.cubeType)?.includes(parsed.initialState.facelets) ||
+    parseCubeState(parsed.initialState).isSolved()
   ) {
     throw new ContractError(
       'Inicie uma nova partida com um cubo embaralhado para registrar o tempo.'
@@ -291,6 +339,10 @@ export function validateAttempt(input: unknown) {
 
 export function validateSavedGame(input: unknown) {
   const parsed = savedGameSchema.parse(input);
+  assertGameType(parsed);
+  if (parsed.cubeState.cubeType !== parsed.cubeType) {
+    throw new ContractError('O estado atual precisa corresponder ao tipo de cubo da partida.');
+  }
   parseCubeState(parsed.cubeState);
   if (
     replay(
