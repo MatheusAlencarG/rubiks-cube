@@ -32,6 +32,7 @@ const reductionSteps = [
   ['Montar os centros', 'Build the centers'],
   ['Agrupar as arestas', 'Pair the edges'],
   ['Resolver o cubo reduzido', 'Solve the reduced cube'],
+  ...standardSteps.slice(3),
 ];
 
 function getStep(facelets: string) {
@@ -74,7 +75,18 @@ function reductionStep(size: number, facelets: string) {
   ) {
     return 1;
   }
-  return 2;
+  if (planes.every(plane => uniform(plane.split('')))) return 2;
+
+  // After reduction, each center block and paired edge can be represented by
+  // a single sticker. The first three layer steps share page 3; the remaining
+  // tutorial pages correspond to the same stage numbers as the 3x3 guide.
+  const indexes = [0, 1, size - 1];
+  const reduced = planes
+    .map(plane =>
+      indexes.flatMap(row => indexes.map(column => plane[row * size + column])).join('')
+    )
+    .join('');
+  return Math.max(2, getStep(reduced));
 }
 
 function hintPositions(appearance: Appearance, view: Vector, width: number) {

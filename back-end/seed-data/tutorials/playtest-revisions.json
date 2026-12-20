@@ -1,0 +1,980 @@
+{
+  "3x3": {
+    "pt-br": {
+      "1": {
+        "description": "68a79172a6d406400e43304cb9b1a6fc5edd087cbb262a5ddb49ffe470bb96a3",
+        "parts": [
+          {
+            "title": "Cruz branca no centro amarelo",
+            "description": "e2d3446e3c4e8f9c22e21806de8ddecc36cf8c724c5f38b6d9bb168c3c0d70bb"
+          },
+          {
+            "title": "Meio branco alinhado com centro lateral",
+            "description": "bce92f9bc2b5004f466a043d1830e7e52b5984283e32e00a27841e9b1988ea3c"
+          },
+          {
+            "title": "Movimentos finais",
+            "description": "1eab86f672ecae9391361f86a3ac577491ad6dc8152086b92392202ef634f7cc"
+          },
+          {
+            "title": "Final",
+            "description": "3f7babca3d9eeed3b3eb2c54a95acbabe78780e52f0fe4c49b4ed6c77cd899d7"
+          }
+        ]
+      },
+      "2": {
+        "description": "45a0ae40392bb5d4ebcd30888e5ca0893dbb453d2708be49bac1360a4a3bc6d4",
+        "parts": [
+          {
+            "title": "Alinhar quina branca - Situação 1",
+            "description": "fff2066dcbdadebe2f9a4e298a7230e145bbb5b06fd2d7f6b0379186e3c98601"
+          },
+          {
+            "title": "Alinhar quina branca - Situação 2",
+            "description": "03755c9f7c7133aba5ef73a0ea4ade47cbd9253fc3189d4626944d6bdd712202"
+          },
+          {
+            "title": "Alinhar quina branca - Situação 3",
+            "description": "87d194c4608086331f6d2133b2c390e5b885d994f4e8e1adc41ff6ef2ab76843"
+          },
+          {
+            "title": "Alinhando a quina branca na face branca",
+            "description": "a94ec31a301788feaf8424d739377116ff2ef0f05389cbbceceb0509d859ab14"
+          },
+          {
+            "title": "Primeira camada finalizada",
+            "description": "080aec667790b7f29b4bbdbc73a8a30c53f52bb58b50355fda21f81bfeb13008"
+          }
+        ]
+      },
+      "3": {
+        "description": "65b748253f3bf592dc7abb5b5545d903dc0d5ac631e57e0d0897fab6297f545a",
+        "parts": [
+          {
+            "title": "Coloque um meio sem amarelo na terceira camada",
+            "description": "655f02d0510cd84c77db82000488557e1881e7f7023b9e740437f6f182397565"
+          },
+          {
+            "title": "Alinhe o meio com o centro lateral",
+            "description": "c2dbc8e1d12eefbb9ad04db1d4850fc7814615394ae95c4dec64976f17833218"
+          },
+          {
+            "title": "Alinhe o meio no lugar correto",
+            "description": "605aca623d7c7443169e667122a27b859237030fa93f59a9f0776caa14ca3bf5"
+          },
+          {
+            "title": "Segunda camada finalizada",
+            "description": "0c300cb057de727c0b98700cc884f76b837d32d590a1c09feec3d11496aa25c8"
+          }
+        ]
+      },
+      "4": {
+        "description": "950b851d21740b925bd120c0645139e760e36c926fc7248a10779d4b6c5a658c",
+        "parts": [
+          {
+            "title": "Apenas centro amarelo",
+            "description": "009f710a0d72eb9e26958adc7e4c1808277864220520443c8f27ec5559541c82"
+          },
+          {
+            "title": "L reverso amarelo",
+            "description": "48e1ea870bb90db98e097e9db371752aa80d24bc2ccc2ea8dceb2c31c3f9cdef"
+          },
+          {
+            "title": "Linha amarela",
+            "description": "48e1ea870bb90db98e097e9db371752aa80d24bc2ccc2ea8dceb2c31c3f9cdef"
+          }
+        ]
+      },
+      "5": {
+        "description": "cbfc763cef1be2c1525aa25a83a0fe13d56f145bf7e1d9fe6e904d8a3fce4e3e",
+        "parts": [
+          {
+            "title": "Face amarela - Situação 6",
+            "image": "yellow-face-situation-6.png"
+          }
+        ]
+      },
+      "6": {
+        "description": "f698d1ed05355325bb085ce842bfae746fe392447d299db63d446002525800ba",
+        "parts": [
+          {
+            "title": "Quinas - Situação 1",
+            "description": "8c402c8f3412525d68c545e5a1935527f94b5f37d245d5a58ba6237eaa65b3c1"
+          },
+          {
+            "title": "Quinas - Situação 2",
+            "description": "e3fa3a2955ac906667aa2bae1fdd5611cd3b9d157541911f9d5f66807356f848"
+          },
+          {
+            "title": "Quinas finalizadas",
+            "description": "627f34a960226251fd6256b6c769efbaf698f69270fe0dfdc3259a5f498dbf37"
+          }
+        ]
+      },
+      "7": {
+        "description": "3d52491efe84dc8a751b109825b5261e33051c2606eb89adf75a726d30182b27",
+        "parts": [
+          {
+            "title": "Meios - SItuação 1",
+            "description": "9d2be9cfea649b1b491d2b4606f230aea25cc0d91643398dd86cc6061c33bf14"
+          },
+          {
+            "title": "Meios - SItuação 2",
+            "description": "2eaddc902141fea721e486294645a211eeedeeaf8be45ab91ae75af111120f81"
+          },
+          {
+            "title": "Meios - SItuação 3",
+            "description": "8a4cbaba98db05fbb7ad781038dfc2590721ca67ae0db3b36b8b509aa15889b1"
+          },
+          {
+            "title": "Meios - SItuação 4",
+            "description": "e9671fddea16187b14a8b584d158227611049a16eefb3b9a933dce724711d497"
+          }
+        ]
+      }
+    },
+    "en-us": {
+      "1": {
+        "description": "8881f0d3b582072093a0af5acfb8de584c32820ebeb9090f7c363f68b153d150",
+        "parts": [
+          {
+            "title": "White Cross on Yellow center",
+            "description": "669c6b694da8246a1d2e8ae289d4bfea28acfc76d44dd1c1d1aa24c86c111034"
+          },
+          {
+            "title": "Middle White Aligned With Side Center",
+            "description": "9f27a6bac0c0d1e900574ade680e588d206e1ce221a73e407737745eef9052b3"
+          },
+          {
+            "title": "Final movements",
+            "description": "8cccd2feacb3a2e764b8ed8bf8e892c3d30d43d0d7b4a6db861e023abbdeac09"
+          },
+          {
+            "title": "Final",
+            "description": "93905ed0c4d5cda3a2c9ea20f41545e3d9a4b4da76a51d663932b2915f6e372c"
+          }
+        ]
+      },
+      "2": {
+        "description": "fdc10d55662dc9e1656d97bc6a56cc6965d681cd522b14c4790efaa6c55e6a1e",
+        "parts": [
+          {
+            "title": "Align white corner - Situation 1",
+            "description": "e260f51eb59ccfe6fca54b9d6ebd6756df00acd3f0c131a578767beb95a2e315"
+          },
+          {
+            "title": "Align white corner - Situation 2",
+            "description": "4db79561b679f82a24485dadd1a1d70b00f9c4428a4701733393492ea54db6a8"
+          },
+          {
+            "title": "Align white corner - Situation 3",
+            "description": "4a0c93eac184333e964c669e26fe06bcb8f466e5490e169d76a8efebb7473ca8"
+          },
+          {
+            "title": "Aligning the white corner on the white face",
+            "description": "89b7bbb28d7ca6f0478dbebbda3d7742014b5500201cf49725a325b745a560de"
+          },
+          {
+            "title": "First layer finished",
+            "description": "dbcc50522d4b09057a755b3d677ea15346dbdf1081b5a5f96b5464f1e90ba008"
+          }
+        ]
+      },
+      "3": {
+        "description": "7b551a06c2ea4e4973d0da4d33cab57da7380569321a26f21a19fc8f1f297c94",
+        "parts": [
+          {
+            "title": "Place a middle without yellow in the third layer",
+            "description": "ffe8ce4397c7cf53f9adb00d2b0676ad6eb4f8767efc67c20d582c7ffd0abab2"
+          },
+          {
+            "title": "Align the middle with the side center",
+            "description": "559492734d8960d4a00f55293d26b5b7908f403c80b91034f72b022610504712"
+          },
+          {
+            "title": "Align the middle in the correct place",
+            "description": "edce8c8720aa6b3d33dd1d00895947b383ea4c496f0074c679ce964f1185560c"
+          },
+          {
+            "title": "Second layer finished",
+            "description": "1a74724b3efb20c035a5c037296d03eac681bcd0b7ee9b86e83235919a7ebec5"
+          }
+        ]
+      },
+      "4": {
+        "description": "a9d62753aa815e85a624ccb0ee335172bc7106236a6b371bc14124db1f8fe14a",
+        "parts": [
+          {
+            "title": "Only yellow center",
+            "description": "f28d1cde9badc1bcd7ec3baf25f3ec1dd7dc818cca286f247e424a39ac7f6098"
+          },
+          {
+            "title": "Reverse yellow L",
+            "description": "a53590de8bfefdfe058bd26668133a78b7ba89b545cbc1849c244bc8a6c73633"
+          },
+          {
+            "title": "Yellow line",
+            "description": "a53590de8bfefdfe058bd26668133a78b7ba89b545cbc1849c244bc8a6c73633"
+          }
+        ]
+      },
+      "5": {
+        "description": "b256a5c9972bf257e67151418349ee71ff27ebfab71fb559fa22f9dc9ba62688",
+        "parts": [
+          {
+            "title": "Yellow face - Situation 6",
+            "image": "yellow-face-situation-6.png"
+          }
+        ]
+      },
+      "6": {
+        "description": "b8735d6f70e19fe0da393d10139ec7e5159383e1d98575ad7dbe5beb59190d34",
+        "parts": [
+          {
+            "title": "Corners - Situation 1",
+            "description": "c93f7440772ef76f212bd2d477ef55a9461a93f1310c5fb9a10f955130b57729"
+          },
+          {
+            "title": "Corners - Situation 2",
+            "description": "f20d9be586e53059d34fbec3099ae2d497b63a9f4bf8d5963c72ce643a6e9349"
+          },
+          {
+            "title": "Corners finished",
+            "description": "8f32592560ed0cbfe70e2bab4a9b536a4048ad8a3faa5e21173d5ce5f512accd"
+          }
+        ]
+      },
+      "7": {
+        "description": "b9a3deeadc593a4ce52756cb8e8e1f6c193cf922fa2025da87e507ccc4a47856",
+        "parts": [
+          {
+            "title": "Middles - Situation 1",
+            "description": "3bd882e52ac7cdd77444b6863fc38a817d1eff347363f9d3257c76cb7193d292"
+          },
+          {
+            "title": "Middles - Situation 2",
+            "description": "539dd9ff3eeb0eba15066e3b216e005d17cfb7d1ceec195a6ee34234ccb88c38"
+          },
+          {
+            "title": "Middles - Situation 3",
+            "description": "82f50aee3e80e19ef1f2b839cb63af76c77b85ba8a3f7ff8285ffd3563d4bc04"
+          },
+          {
+            "title": "Middles - Situation 4",
+            "description": "30235b310a5320406ea32c0d00a7ff5be5da54f88eac801f24ab38c1744ec912"
+          }
+        ]
+      }
+    }
+  },
+  "4x4": {
+    "pt-br": {
+      "1": {
+        "description": "6a754970b534e55e518f7a39422797e9ed167b732ebb3fc972c77afcad09c1ea",
+        "parts": [
+          {
+            "title": "Primeiro centro",
+            "description": "43d6eaa276b3e13bb81f492f07370c579734a636efe1a36d4d5ec5fa644ca7ee"
+          },
+          {
+            "title": "Centro oposto",
+            "description": "03aa2ccedfc425bb275d665d6a76b9534a28ab33a530c882328687dd9c16bb54"
+          },
+          {
+            "title": "Centros laterais",
+            "description": "e5821712135f929bab2a8a03843008ecbc956a771935ee81fd2a0799ab7b4806",
+            "image": "4x4-four-centers.png"
+          },
+          {
+            "title": "Dois últimos centros",
+            "description": "0a78753bc7a3b538dd2013e9f7e783b9d1129bf8635388ffbd941d5dc06d6d7d",
+            "image": "4x4-four-centers.png"
+          },
+          {
+            "title": "Centros finalizados",
+            "description": "c4592e27a3965db90122a9029da68dbea152b627c7e89342ea330e11e83cdbaf"
+          }
+        ]
+      },
+      "2": {
+        "parts": [
+          {
+            "title": "Encontre peças da mesma aresta",
+            "description": "01af27c008ba461a136deaf8d07efa406ff154d80b995afe267be574fffcf4cb"
+          },
+          {
+            "title": "Junte e guarde o meio",
+            "description": "603d317c3bc9135eafd8932e0b4772605993cbfd75944ed50ecd4d31a5637ee7"
+          },
+          {
+            "title": "Inverta a orientação de um meio",
+            "description": "c4795d0e9641ec3029cc06802c2fa92c4e8b929f536628f339b9e5999970abf9"
+          },
+          {
+            "title": "Últimos dois meios",
+            "description": "b70ecb5de9d450ea0da0f4c4c6c7726f37ca7872b63b009ee9bacc0f49e87d2a"
+          }
+        ]
+      },
+      "3": {
+        "description": "dd55f4e6743dbc115d80ccf611190e197d3b087a0181613d35e2b4c6344f50b9",
+        "parts": [
+          {
+            "title": "Cruz branca — Cruz branca no centro amarelo",
+            "description": "e2d3446e3c4e8f9c22e21806de8ddecc36cf8c724c5f38b6d9bb168c3c0d70bb"
+          },
+          {
+            "title": "Cruz branca — Meio branco alinhado com centro lateral",
+            "description": "bce92f9bc2b5004f466a043d1830e7e52b5984283e32e00a27841e9b1988ea3c"
+          },
+          {
+            "title": "Cruz branca — Movimentos finais",
+            "description": "1eab86f672ecae9391361f86a3ac577491ad6dc8152086b92392202ef634f7cc"
+          },
+          {
+            "title": "Cruz branca — Final",
+            "description": "3f7babca3d9eeed3b3eb2c54a95acbabe78780e52f0fe4c49b4ed6c77cd899d7"
+          },
+          {
+            "title": "Primeira camada — Alinhar quina branca - Situação 1",
+            "description": "fff2066dcbdadebe2f9a4e298a7230e145bbb5b06fd2d7f6b0379186e3c98601"
+          },
+          {
+            "title": "Primeira camada — Alinhar quina branca - Situação 2",
+            "description": "03755c9f7c7133aba5ef73a0ea4ade47cbd9253fc3189d4626944d6bdd712202"
+          },
+          {
+            "title": "Primeira camada — Alinhar quina branca - Situação 3",
+            "description": "87d194c4608086331f6d2133b2c390e5b885d994f4e8e1adc41ff6ef2ab76843"
+          },
+          {
+            "title": "Primeira camada — Alinhando a quina branca na face branca",
+            "description": "a94ec31a301788feaf8424d739377116ff2ef0f05389cbbceceb0509d859ab14"
+          },
+          {
+            "title": "Primeira camada — Primeira camada finalizada",
+            "description": "080aec667790b7f29b4bbdbc73a8a30c53f52bb58b50355fda21f81bfeb13008"
+          },
+          {
+            "title": "Segunda camada — Coloque um meio sem amarelo na terceira camada",
+            "description": "655f02d0510cd84c77db82000488557e1881e7f7023b9e740437f6f182397565"
+          },
+          {
+            "title": "Segunda camada — Alinhe o meio com o centro lateral",
+            "description": "c2dbc8e1d12eefbb9ad04db1d4850fc7814615394ae95c4dec64976f17833218"
+          },
+          {
+            "title": "Segunda camada — Alinhe o meio no lugar correto",
+            "description": "605aca623d7c7443169e667122a27b859237030fa93f59a9f0776caa14ca3bf5"
+          },
+          {
+            "title": "Segunda camada — Segunda camada finalizada",
+            "description": "0c300cb057de727c0b98700cc884f76b837d32d590a1c09feec3d11496aa25c8"
+          }
+        ]
+      },
+      "4": {
+        "description": "847afbb7e66a8c20941c5f11a44fc6b014b08d8287fab89516785dd35b4730b9",
+        "parts": [
+          {
+            "title": "Paridade OLL",
+            "description": "8b02d166c2305bf72cec1edb0ccfc28bc9c433e74b39b9b964df61434639edb2"
+          },
+          {
+            "title": "Apenas centro amarelo",
+            "description": "009f710a0d72eb9e26958adc7e4c1808277864220520443c8f27ec5559541c82"
+          },
+          {
+            "title": "L reverso amarelo",
+            "description": "48e1ea870bb90db98e097e9db371752aa80d24bc2ccc2ea8dceb2c31c3f9cdef"
+          },
+          {
+            "title": "Linha amarela",
+            "description": "48e1ea870bb90db98e097e9db371752aa80d24bc2ccc2ea8dceb2c31c3f9cdef"
+          }
+        ]
+      },
+      "5": {
+        "description": "a74f3d94f2b495dd9185b25dbe756ad71b826a6dbf8e882353122919f2631818",
+        "parts": [
+          {
+            "title": "Face amarela - Situação 6",
+            "image": "4x4-yellow-face-situation-6.png"
+          }
+        ]
+      },
+      "6": {
+        "description": "a370442ba101976eb09f43486d5d97d25c3ee03eaf8a04b4460dbc7013fe7814",
+        "parts": [
+          {
+            "title": "Quinas - Situação 1",
+            "description": "8c402c8f3412525d68c545e5a1935527f94b5f37d245d5a58ba6237eaa65b3c1"
+          },
+          {
+            "title": "Quinas - Situação 2",
+            "description": "e3fa3a2955ac906667aa2bae1fdd5611cd3b9d157541911f9d5f66807356f848"
+          },
+          {
+            "title": "Quinas finalizadas",
+            "description": "627f34a960226251fd6256b6c769efbaf698f69270fe0dfdc3259a5f498dbf37"
+          }
+        ]
+      },
+      "7": {
+        "description": "696244ddaa4b65fefe3aa76adeae7bf049a5bc92cce623f1f85113ed236f5223",
+        "parts": [
+          {
+            "title": "Paridade PLL",
+            "description": "8dd46b9ce0acf58945a624ece7bd5f09074938cf74c5004cd256ea13320b8c95"
+          },
+          {
+            "title": "Meios - SItuação 1",
+            "description": "9d2be9cfea649b1b491d2b4606f230aea25cc0d91643398dd86cc6061c33bf14"
+          },
+          {
+            "title": "Meios - SItuação 2",
+            "description": "2eaddc902141fea721e486294645a211eeedeeaf8be45ab91ae75af111120f81"
+          },
+          {
+            "title": "Meios - SItuação 3",
+            "description": "8a4cbaba98db05fbb7ad781038dfc2590721ca67ae0db3b36b8b509aa15889b1"
+          },
+          {
+            "title": "Meios - SItuação 4",
+            "description": "e9671fddea16187b14a8b584d158227611049a16eefb3b9a933dce724711d497"
+          }
+        ]
+      }
+    },
+    "en-us": {
+      "1": {
+        "description": "f4ff54ee2746582603f1866781f63ccd4fb947535923a365c0b282ca7d2bfdc2",
+        "parts": [
+          {
+            "title": "First center",
+            "description": "aa149932dc6be7219cdcf65dc647380a64764191360a839ace0470527a5565ea"
+          },
+          {
+            "title": "Opposite center",
+            "description": "7c05117768e1632124c4704ef9dc3408f766a6b5f90866da2cc3fa8202fa3e12"
+          },
+          {
+            "title": "Side centers",
+            "description": "121159a35813497d41ed39e16fb040630810f2d7a642c62a0cbc2c7d87e30f5a",
+            "image": "4x4-four-centers.png"
+          },
+          {
+            "title": "Last two centers",
+            "description": "aac8e3fd796c5fbb934c5cc2309849dd12945e8418b3db92ceed7c1798ecf853",
+            "image": "4x4-four-centers.png"
+          },
+          {
+            "title": "Centers complete",
+            "description": "ed53d97784b143cdbc2996de63aea6738a18d08df557f18ba886f4545c8ff3c9"
+          }
+        ]
+      },
+      "2": {
+        "parts": [
+          {
+            "title": "Find matching edge pieces",
+            "description": "61f1f1b7d11ee4ee35804cc5ff8b0bf20ba6091e133ca4d414069986c8242659"
+          },
+          {
+            "title": "Pair and store the edge",
+            "description": "592efac505179e2e6c6fb473f2a289bb99adcf498a533e52c8b3f4d1a74fabb9"
+          },
+          {
+            "title": "Flip an edge in place",
+            "description": "d2f33839e2bd2e2526b6f0553d8aa35091d30191c76fe66e76a301b9600da9c0"
+          },
+          {
+            "title": "Last two edges",
+            "description": "418cfa620efc62efc378486e4c5de7a4964930c438c2bc55e87a2588c1ac9f33"
+          }
+        ]
+      },
+      "3": {
+        "description": "3a10c781f41069ec84183d8842207b05cc999e25e2de05fa1ef35590554d315a",
+        "parts": [
+          {
+            "title": "White cross — White Cross on Yellow center",
+            "description": "669c6b694da8246a1d2e8ae289d4bfea28acfc76d44dd1c1d1aa24c86c111034"
+          },
+          {
+            "title": "White cross — Middle White Aligned With Side Center",
+            "description": "9f27a6bac0c0d1e900574ade680e588d206e1ce221a73e407737745eef9052b3"
+          },
+          {
+            "title": "White cross — Final movements",
+            "description": "8cccd2feacb3a2e764b8ed8bf8e892c3d30d43d0d7b4a6db861e023abbdeac09"
+          },
+          {
+            "title": "White cross — Final",
+            "description": "93905ed0c4d5cda3a2c9ea20f41545e3d9a4b4da76a51d663932b2915f6e372c"
+          },
+          {
+            "title": "First layer — Align white corner - Situation 1",
+            "description": "e260f51eb59ccfe6fca54b9d6ebd6756df00acd3f0c131a578767beb95a2e315"
+          },
+          {
+            "title": "First layer — Align white corner - Situation 2",
+            "description": "4db79561b679f82a24485dadd1a1d70b00f9c4428a4701733393492ea54db6a8"
+          },
+          {
+            "title": "First layer — Align white corner - Situation 3",
+            "description": "4a0c93eac184333e964c669e26fe06bcb8f466e5490e169d76a8efebb7473ca8"
+          },
+          {
+            "title": "First layer — Aligning the white corner on the white face",
+            "description": "89b7bbb28d7ca6f0478dbebbda3d7742014b5500201cf49725a325b745a560de"
+          },
+          {
+            "title": "First layer — First layer finished",
+            "description": "dbcc50522d4b09057a755b3d677ea15346dbdf1081b5a5f96b5464f1e90ba008"
+          },
+          {
+            "title": "Second layer — Place a middle without yellow in the third layer",
+            "description": "ffe8ce4397c7cf53f9adb00d2b0676ad6eb4f8767efc67c20d582c7ffd0abab2"
+          },
+          {
+            "title": "Second layer — Align the middle with the side center",
+            "description": "559492734d8960d4a00f55293d26b5b7908f403c80b91034f72b022610504712"
+          },
+          {
+            "title": "Second layer — Align the middle in the correct place",
+            "description": "edce8c8720aa6b3d33dd1d00895947b383ea4c496f0074c679ce964f1185560c"
+          },
+          {
+            "title": "Second layer — Second layer finished",
+            "description": "1a74724b3efb20c035a5c037296d03eac681bcd0b7ee9b86e83235919a7ebec5"
+          }
+        ]
+      },
+      "4": {
+        "description": "4e1dc874a7e09a9bf08a8bfbc90dd3f4641413fb49c3b7911c8550e56da5ad0b",
+        "parts": [
+          {
+            "title": "OLL parity",
+            "description": "1129068c632eb9f0438a050a55a1be9e22d637e3231a82b4da76ef6398150451"
+          },
+          {
+            "title": "Only yellow center",
+            "description": "f28d1cde9badc1bcd7ec3baf25f3ec1dd7dc818cca286f247e424a39ac7f6098"
+          },
+          {
+            "title": "Reverse yellow L",
+            "description": "a53590de8bfefdfe058bd26668133a78b7ba89b545cbc1849c244bc8a6c73633"
+          },
+          {
+            "title": "Yellow line",
+            "description": "a53590de8bfefdfe058bd26668133a78b7ba89b545cbc1849c244bc8a6c73633"
+          }
+        ]
+      },
+      "5": {
+        "description": "7bb770a90209655b42b0920da17c1728406d2a35d1d5cf7014fad63d2ca1dcb1",
+        "parts": [
+          {
+            "title": "Yellow face - Situation 6",
+            "image": "4x4-yellow-face-situation-6.png"
+          }
+        ]
+      },
+      "6": {
+        "description": "1e525ce5b17707d2a5adb526e017cbe63951235bb0f6c05032a4329f97cbc384",
+        "parts": [
+          {
+            "title": "Corners - Situation 1",
+            "description": "c93f7440772ef76f212bd2d477ef55a9461a93f1310c5fb9a10f955130b57729"
+          },
+          {
+            "title": "Corners - Situation 2",
+            "description": "f20d9be586e53059d34fbec3099ae2d497b63a9f4bf8d5963c72ce643a6e9349"
+          },
+          {
+            "title": "Corners finished",
+            "description": "8f32592560ed0cbfe70e2bab4a9b536a4048ad8a3faa5e21173d5ce5f512accd"
+          }
+        ]
+      },
+      "7": {
+        "description": "9b79c7a53243509f40276c3c69eeded95283972bd791c0596b9a8bbd9615fbc6",
+        "parts": [
+          {
+            "title": "PLL parity",
+            "description": "8bd44fcad6917b3af9534f9035cab1ddbae4c3245d362b025f58ce29a8ab083e"
+          },
+          {
+            "title": "Middles - Situation 1",
+            "description": "3bd882e52ac7cdd77444b6863fc38a817d1eff347363f9d3257c76cb7193d292"
+          },
+          {
+            "title": "Middles - Situation 2",
+            "description": "539dd9ff3eeb0eba15066e3b216e005d17cfb7d1ceec195a6ee34234ccb88c38"
+          },
+          {
+            "title": "Middles - Situation 3",
+            "description": "82f50aee3e80e19ef1f2b839cb63af76c77b85ba8a3f7ff8285ffd3563d4bc04"
+          },
+          {
+            "title": "Middles - Situation 4",
+            "description": "30235b310a5320406ea32c0d00a7ff5be5da54f88eac801f24ab38c1744ec912"
+          }
+        ]
+      }
+    }
+  },
+  "5x5": {
+    "pt-br": {
+      "1": {
+        "description": "7787bae43198753d067bbcf7d91f50756974e0f89b587855d73caa7df612320b",
+        "parts": [
+          {
+            "title": "Monte uma barra de centro",
+            "description": "7cb37dcb77c9d646e619bafa8384989463d70b13f7f050596c27d9aeca36d68d",
+            "image": "5x5-center-bar.png"
+          },
+          {
+            "title": "Primeiro centro",
+            "description": "4df97eff0424346ad37bc2a0db6e4dbd6b8b981f1732908f8277bc50acafa4b4"
+          },
+          {
+            "title": "Centro oposto",
+            "description": "03aa2ccedfc425bb275d665d6a76b9534a28ab33a530c882328687dd9c16bb54"
+          },
+          {
+            "title": "Centros laterais",
+            "description": "e5821712135f929bab2a8a03843008ecbc956a771935ee81fd2a0799ab7b4806",
+            "image": "5x5-four-centers.png"
+          },
+          {
+            "title": "Dois últimos centros",
+            "description": "caa103a92e3c719c032fc822f880a46773b42b730927e2ad3eba0b7179b66899",
+            "image": "5x5-four-centers.png"
+          },
+          {
+            "title": "Centros finalizados",
+            "description": "129d9f4310525014f4fb6f93d580cb40a82edab1b2f7b366efc089ae88306b4a"
+          }
+        ]
+      },
+      "2": {
+        "parts": [
+          {
+            "title": "Encontre peças da mesma aresta",
+            "description": "02667a2dd9e630fb255565950a2288463dc8b020dd1f4ba67a7114f64c87b48e"
+          },
+          {
+            "title": "Junte e guarde o meio",
+            "description": "fcee5b8ae38c08ceadec5933b55d2e99b41a769f957d99e2d1883cb7318d8408"
+          },
+          {
+            "title": "Inverta a orientação de um meio",
+            "description": "c4795d0e9641ec3029cc06802c2fa92c4e8b929f536628f339b9e5999970abf9"
+          },
+          {
+            "title": "Dois últimos meios",
+            "description": "f1dd79b9d9c3fb813e61fcae16f13f50f6583362217096e4c1e6a1ab4b6dc3b8"
+          }
+        ]
+      },
+      "3": {
+        "description": "5d2fc3fb76f50dc50302adaab62d0f95a9a3b9d886662e492ad8239dcff299ca",
+        "parts": [
+          {
+            "title": "Cruz branca — Cruz branca no centro amarelo",
+            "description": "e2d3446e3c4e8f9c22e21806de8ddecc36cf8c724c5f38b6d9bb168c3c0d70bb"
+          },
+          {
+            "title": "Cruz branca — Meio branco alinhado com centro lateral",
+            "description": "bce92f9bc2b5004f466a043d1830e7e52b5984283e32e00a27841e9b1988ea3c"
+          },
+          {
+            "title": "Cruz branca — Movimentos finais",
+            "description": "1eab86f672ecae9391361f86a3ac577491ad6dc8152086b92392202ef634f7cc"
+          },
+          {
+            "title": "Cruz branca — Final",
+            "description": "3f7babca3d9eeed3b3eb2c54a95acbabe78780e52f0fe4c49b4ed6c77cd899d7"
+          },
+          {
+            "title": "Primeira camada — Alinhar quina branca - Situação 1",
+            "description": "fff2066dcbdadebe2f9a4e298a7230e145bbb5b06fd2d7f6b0379186e3c98601"
+          },
+          {
+            "title": "Primeira camada — Alinhar quina branca - Situação 2",
+            "description": "03755c9f7c7133aba5ef73a0ea4ade47cbd9253fc3189d4626944d6bdd712202"
+          },
+          {
+            "title": "Primeira camada — Alinhar quina branca - Situação 3",
+            "description": "87d194c4608086331f6d2133b2c390e5b885d994f4e8e1adc41ff6ef2ab76843"
+          },
+          {
+            "title": "Primeira camada — Alinhando a quina branca na face branca",
+            "description": "a94ec31a301788feaf8424d739377116ff2ef0f05389cbbceceb0509d859ab14"
+          },
+          {
+            "title": "Primeira camada — Primeira camada finalizada",
+            "description": "080aec667790b7f29b4bbdbc73a8a30c53f52bb58b50355fda21f81bfeb13008"
+          },
+          {
+            "title": "Segunda camada — Coloque um meio sem amarelo na terceira camada",
+            "description": "655f02d0510cd84c77db82000488557e1881e7f7023b9e740437f6f182397565"
+          },
+          {
+            "title": "Segunda camada — Alinhe o meio com o centro lateral",
+            "description": "c2dbc8e1d12eefbb9ad04db1d4850fc7814615394ae95c4dec64976f17833218"
+          },
+          {
+            "title": "Segunda camada — Alinhe o meio no lugar correto",
+            "description": "605aca623d7c7443169e667122a27b859237030fa93f59a9f0776caa14ca3bf5"
+          },
+          {
+            "title": "Segunda camada — Segunda camada finalizada",
+            "description": "0c300cb057de727c0b98700cc884f76b837d32d590a1c09feec3d11496aa25c8"
+          }
+        ]
+      },
+      "4": {
+        "description": "7938205654c89282ccced85996faa5c9471ea5a14b9e2e298dcdd845754cb2b3",
+        "parts": [
+          {
+            "title": "Apenas centro amarelo",
+            "description": "009f710a0d72eb9e26958adc7e4c1808277864220520443c8f27ec5559541c82"
+          },
+          {
+            "title": "L reverso amarelo",
+            "description": "48e1ea870bb90db98e097e9db371752aa80d24bc2ccc2ea8dceb2c31c3f9cdef"
+          },
+          {
+            "title": "Linha amarela",
+            "description": "48e1ea870bb90db98e097e9db371752aa80d24bc2ccc2ea8dceb2c31c3f9cdef"
+          }
+        ]
+      },
+      "5": {
+        "description": "ad46a032c211c329505b6cd5e6122b693635fde8cbb10d686a11d6c67baf1127",
+        "parts": [
+          {
+            "title": "Face amarela - Situação 6",
+            "image": "5x5-yellow-face-situation-6.png"
+          }
+        ]
+      },
+      "6": {
+        "description": "e4fe0686a0df39337bf3f882ff1e508e5f8449d35f012a7b4098bee8749135fb",
+        "parts": [
+          {
+            "title": "Quinas - Situação 1",
+            "description": "8c402c8f3412525d68c545e5a1935527f94b5f37d245d5a58ba6237eaa65b3c1"
+          },
+          {
+            "title": "Quinas - Situação 2",
+            "description": "e3fa3a2955ac906667aa2bae1fdd5611cd3b9d157541911f9d5f66807356f848"
+          },
+          {
+            "title": "Quinas finalizadas",
+            "description": "627f34a960226251fd6256b6c769efbaf698f69270fe0dfdc3259a5f498dbf37"
+          }
+        ]
+      },
+      "7": {
+        "description": "523c2b137ea896fa221a76a72c443a5c1be6edb4c119a24780f3925cd6545b49",
+        "parts": [
+          {
+            "title": "Meios - SItuação 1",
+            "description": "9d2be9cfea649b1b491d2b4606f230aea25cc0d91643398dd86cc6061c33bf14"
+          },
+          {
+            "title": "Meios - SItuação 2",
+            "description": "2eaddc902141fea721e486294645a211eeedeeaf8be45ab91ae75af111120f81"
+          },
+          {
+            "title": "Meios - SItuação 3",
+            "description": "8a4cbaba98db05fbb7ad781038dfc2590721ca67ae0db3b36b8b509aa15889b1"
+          },
+          {
+            "title": "Meios - SItuação 4",
+            "description": "e9671fddea16187b14a8b584d158227611049a16eefb3b9a933dce724711d497"
+          }
+        ]
+      }
+    },
+    "en-us": {
+      "1": {
+        "description": "fa1e471ca56a04d6c57c98e3ab70354ab77d1c8f9bf1e6d4791d9241cd710a3d",
+        "parts": [
+          {
+            "title": "Build a center bar",
+            "description": "180eed6a7ea85086a3aa7fcfd96028ac02ef3616d7baa197abe521bf09b754bc",
+            "image": "5x5-center-bar.png"
+          },
+          {
+            "title": "First center",
+            "description": "ff83324ee71295374d5014a88a7a84487bd3f83fd7861a472f5ec6d941f6e0ad"
+          },
+          {
+            "title": "Opposite center",
+            "description": "7c05117768e1632124c4704ef9dc3408f766a6b5f90866da2cc3fa8202fa3e12"
+          },
+          {
+            "title": "Side centers",
+            "description": "121159a35813497d41ed39e16fb040630810f2d7a642c62a0cbc2c7d87e30f5a",
+            "image": "5x5-four-centers.png"
+          },
+          {
+            "title": "Last two centers",
+            "description": "22159e5d0701b4012216e51ec20b438cc12c4b3861dacb0fb941d484f5a535c1",
+            "image": "5x5-four-centers.png"
+          },
+          {
+            "title": "Centers complete",
+            "description": "ed53d97784b143cdbc2996de63aea6738a18d08df557f18ba886f4545c8ff3c9"
+          }
+        ]
+      },
+      "2": {
+        "parts": [
+          {
+            "title": "Find matching edge pieces",
+            "description": "c4e148df9d0f7ad7e85ad4600f95ed8b0e81f7f6082d7264b7a4f625bd7d6c0a"
+          },
+          {
+            "title": "Pair and store the edge",
+            "description": "185dc0c90cc5937fc11aa359bbe9dd0d687dc5992954f0c4f477c7a94a696570"
+          },
+          {
+            "title": "Flip an edge in place",
+            "description": "d2f33839e2bd2e2526b6f0553d8aa35091d30191c76fe66e76a301b9600da9c0"
+          },
+          {
+            "title": "Last two edges",
+            "description": "1ddcdad4b64d8f982ed3bd064807e37dbad8fb81373b3f279c51e77b4b2f7f48"
+          }
+        ]
+      },
+      "3": {
+        "description": "0d0ca774170c45110ba3f9ddebdc59186fd95cb834066ddaca3263c68bf53b50",
+        "parts": [
+          {
+            "title": "White cross — White Cross on Yellow center",
+            "description": "669c6b694da8246a1d2e8ae289d4bfea28acfc76d44dd1c1d1aa24c86c111034"
+          },
+          {
+            "title": "White cross — Middle White Aligned With Side Center",
+            "description": "9f27a6bac0c0d1e900574ade680e588d206e1ce221a73e407737745eef9052b3"
+          },
+          {
+            "title": "White cross — Final movements",
+            "description": "8cccd2feacb3a2e764b8ed8bf8e892c3d30d43d0d7b4a6db861e023abbdeac09"
+          },
+          {
+            "title": "White cross — Final",
+            "description": "93905ed0c4d5cda3a2c9ea20f41545e3d9a4b4da76a51d663932b2915f6e372c"
+          },
+          {
+            "title": "First layer — Align white corner - Situation 1",
+            "description": "e260f51eb59ccfe6fca54b9d6ebd6756df00acd3f0c131a578767beb95a2e315"
+          },
+          {
+            "title": "First layer — Align white corner - Situation 2",
+            "description": "4db79561b679f82a24485dadd1a1d70b00f9c4428a4701733393492ea54db6a8"
+          },
+          {
+            "title": "First layer — Align white corner - Situation 3",
+            "description": "4a0c93eac184333e964c669e26fe06bcb8f466e5490e169d76a8efebb7473ca8"
+          },
+          {
+            "title": "First layer — Aligning the white corner on the white face",
+            "description": "89b7bbb28d7ca6f0478dbebbda3d7742014b5500201cf49725a325b745a560de"
+          },
+          {
+            "title": "First layer — First layer finished",
+            "description": "dbcc50522d4b09057a755b3d677ea15346dbdf1081b5a5f96b5464f1e90ba008"
+          },
+          {
+            "title": "Second layer — Place a middle without yellow in the third layer",
+            "description": "ffe8ce4397c7cf53f9adb00d2b0676ad6eb4f8767efc67c20d582c7ffd0abab2"
+          },
+          {
+            "title": "Second layer — Align the middle with the side center",
+            "description": "559492734d8960d4a00f55293d26b5b7908f403c80b91034f72b022610504712"
+          },
+          {
+            "title": "Second layer — Align the middle in the correct place",
+            "description": "edce8c8720aa6b3d33dd1d00895947b383ea4c496f0074c679ce964f1185560c"
+          },
+          {
+            "title": "Second layer — Second layer finished",
+            "description": "1a74724b3efb20c035a5c037296d03eac681bcd0b7ee9b86e83235919a7ebec5"
+          }
+        ]
+      },
+      "4": {
+        "description": "b7bfc734b57e1af4331a34032fdcbc660da3b5fe675313d4fe33767892061e60",
+        "parts": [
+          {
+            "title": "Only yellow center",
+            "description": "f28d1cde9badc1bcd7ec3baf25f3ec1dd7dc818cca286f247e424a39ac7f6098"
+          },
+          {
+            "title": "Reverse yellow L",
+            "description": "a53590de8bfefdfe058bd26668133a78b7ba89b545cbc1849c244bc8a6c73633"
+          },
+          {
+            "title": "Yellow line",
+            "description": "a53590de8bfefdfe058bd26668133a78b7ba89b545cbc1849c244bc8a6c73633"
+          }
+        ]
+      },
+      "5": {
+        "description": "77f0addfe3eeb4b7107457fc9a6fff3770dc920caf4c59d2b6b904fc35a96ba6",
+        "parts": [
+          {
+            "title": "Yellow face - Situation 6",
+            "image": "5x5-yellow-face-situation-6.png"
+          }
+        ]
+      },
+      "6": {
+        "description": "70c8169643466bb67736ae5a2841608835513e21ea452fe83fba22755332a6d2",
+        "parts": [
+          {
+            "title": "Corners - Situation 1",
+            "description": "c93f7440772ef76f212bd2d477ef55a9461a93f1310c5fb9a10f955130b57729"
+          },
+          {
+            "title": "Corners - Situation 2",
+            "description": "f20d9be586e53059d34fbec3099ae2d497b63a9f4bf8d5963c72ce643a6e9349"
+          },
+          {
+            "title": "Corners finished",
+            "description": "8f32592560ed0cbfe70e2bab4a9b536a4048ad8a3faa5e21173d5ce5f512accd"
+          }
+        ]
+      },
+      "7": {
+        "description": "0cc658feea15d3fde5455ec8b99504dfd1b5c31a907382af0412f36a7981265b",
+        "parts": [
+          {
+            "title": "Middles - Situation 1",
+            "description": "3bd882e52ac7cdd77444b6863fc38a817d1eff347363f9d3257c76cb7193d292"
+          },
+          {
+            "title": "Middles - Situation 2",
+            "description": "539dd9ff3eeb0eba15066e3b216e005d17cfb7d1ceec195a6ee34234ccb88c38"
+          },
+          {
+            "title": "Middles - Situation 3",
+            "description": "82f50aee3e80e19ef1f2b839cb63af76c77b85ba8a3f7ff8285ffd3563d4bc04"
+          },
+          {
+            "title": "Middles - Situation 4",
+            "description": "30235b310a5320406ea32c0d00a7ff5be5da54f88eac801f24ab38c1744ec912"
+          }
+        ]
+      }
+    }
+  }
+}

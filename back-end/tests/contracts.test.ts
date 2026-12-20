@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import Cube from 'cubejs';
 import { GridCube, engineVersion, inverseMove } from '@rubiks/cube-engine';
+import three from '../seed-data/tutorials/steps.json';
+import four from '../seed-data/tutorials/4x4.json';
+import five from '../seed-data/tutorials/5x5.json';
 import {
   appearanceSchema,
   settingsSchema,
@@ -39,6 +42,56 @@ const attempt = () => ({
   durationMs: 1000,
   completedAt: new Date().toISOString(),
   appearanceSnapshot: {},
+});
+
+test('published layer formulas solve the matching cases without breaking earlier layers', () => {
+  const commands: Record<string, string> = { W: 'F', A: 'L', S: 'B', D: 'R', Q: 'U', E: 'D' };
+  const readFormulas = (description: string) =>
+    Array.from(description.matchAll(/(?:'?[WASDQE])(?:,\s*'?[WASDQE])+/g), ([sequence]) =>
+      sequence
+        .split(',')
+        .map(token => {
+          const move = token.trim();
+          return commands[move.replace("'", '')] + (move.startsWith("'") ? "'" : '');
+        })
+        .join(' ')
+    );
+  const inverse = (sequence: string) => sequence.split(' ').reverse().map(inverseMove).join(' ');
+  const cases = [
+    {
+      image: 'place-middle-without-yellow-correct-place.png',
+      formulaIndex: 1,
+      solution: "U' L' U L U F U' F'",
+    },
+    { image: 'corners-situation-2.png', formulaIndex: 0, solution: "R B' R F2 R' B R F2 R2" },
+    { image: 'middles-situation-3.png', formulaIndex: 0, solution: "F2 U' L R' F2 L' R U' F2" },
+    { image: 'middles-situation-4.png', formulaIndex: 0, solution: "F2 U L R' F2 L' R U F2" },
+  ];
+
+  for (const [size, steps] of [
+    [3, three.content],
+    [4, four.steps],
+    [5, five.steps],
+  ] as const) {
+    for (const locale of ['pt-br', 'en-us'] as const) {
+      const parts = steps[locale].flatMap(step => step.parts);
+      for (const example of cases) {
+        const card = parts.find(part => part.image.endsWith(example.image));
+        assert.ok(card, `missing ${size}x${size} ${locale} ${example.image}`);
+        const formula = readFormulas(card.description)[example.formulaIndex];
+        assert.ok(formula);
+        const cube = new GridCube(size).move(inverse(example.solution));
+        assert.ok(!cube.isSolved());
+        cube.move(formula);
+        assert.ok(cube.isSolved(), `${size}x${size} ${locale} ${example.image}`);
+      }
+      assert.ok(
+        parts.some(part =>
+          part.image.endsWith(`${size}x${size}-yellow-face-situation-6-corrected.png`)
+        )
+      );
+    }
+  }
 });
 
 test('preserves appearance defaults and rejects invalid dimensions and colors', () => {

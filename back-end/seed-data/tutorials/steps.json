@@ -4,31 +4,31 @@
       {
         "id": 1,
         "title": "Primeiro passo - Cruz branca",
-        "description": "Nesse estágio, nós precisamos fazer uma cruz branca debaixo do cubo, lembrando que para melhor ensino vamos sempre deixar o cubo com o centro branco virado para baixo por padrão",
+        "description": "Vamos montar a cruz branca na base. Comece com a face amarela em cima e a branca embaixo. Primeiro forme uma margarida: quatro meios com branco voltado para cima, ao redor do centro amarelo. As quinas não fazem parte da margarida.",
         "parts": [
           {
             "id": 1,
             "title": "Cruz branca no centro amarelo",
             "image": "/images/white-cross-yellow-center.png",
-            "description": "Essa parte não tem fórmula, precisa de maior intuição para deixar as peças na posição correta, mas uma dica é sempre lembrar dos 6 movimentos das faces disponíveis no cubo"
+            "description": "Procure apenas meios que tenham branco. Preserve os meios brancos que já estiverem no topo, usando um giro de U para liberar o espaço de chegada antes de subir outra peça. Se o branco estiver voltado para baixo, gire a face lateral que contém o meio duas vezes. Se estiver voltado para uma lateral (por exemplo, branco na frente e meio entre frente e direita), use o giro da face vizinha para subir o branco ao topo (R neste exemplo). Se a peça estiver no topo ou na base com branco voltado para uma lateral, gire essa face um quarto de volta para colocá-la na camada intermediária e então suba o meio pela face vizinha. Repita até juntar os quatro meios brancos."
           },
           {
             "id": 2,
             "title": "Meio branco alinhado com centro lateral",
             "image": "/images/white-cross-center-alignment.png",
-            "description": "Nesta parte você vai precisar alinhar a segunda cor do meio branco com algum centro lateral, como mostra a imagem onde duas foram alinhadas, mas você pode fazer em apenas uma e passar para a próxima parte e depois voltar para essa parte para fazer as outras peças brancas"
+            "description": "Escolha um meio branco da margarida e olhe a outra cor, na lateral. Gire somente a face superior até que essa outra cor fique acima do centro lateral da mesma cor. O branco continua apontado para cima. Faça a próxima parte para esse meio antes de alinhar o seguinte."
           },
           {
             "id": 3,
             "title": "Movimentos finais",
             "image": "/images/white-cross-movements.png",
-            "description": "Nesta parte você vai precisar mover as peças brancas já alinhadas com o centro para baixo 2 vezes, conforme mostra a imagem, você precisa fazer isso para todas as peças brancas alinhadas com o centro"
+            "description": "Com o meio branco e sua segunda cor alinhados, gire a face lateral correspondente duas vezes (180°). Exemplo: com o meio vermelho e branco alinhado na frente, faça F2. O branco desce e a outra cor continua alinhada com seu centro. Repita os dois últimos procedimentos para os quatro meios."
           },
           {
             "id": 4,
             "title": "Final",
             "image": "/images/white-cross-final.png",
-            "description": "No final desses movimentos, o resultado deve ser este:"
+            "description": "Confira a cruz na base e confira também, nas quatro laterais, se o adesivo de cada meio branco coincide com a cor central. Uma cruz apenas branca pode estar na ordem errada."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/CNHOWsQes7w",
@@ -37,37 +37,37 @@
       {
         "id": 2,
         "title": "Segundo passo - Primeira camada",
-        "description": "Nesta etapa precisamos finalizar a primeira camada, para isso nos depararemos com algumas situações para alinhar os cantos, os passos abaixo explicam cada uma delas",
+        "description": "A cruz branca precisa estar alinhada com os quatro centros laterais. Procure uma quina branca, identifique suas outras duas cores e coloque-a na camada superior, diretamente acima do espaço correto. Nas fórmulas, considere esse espaço na frente à direita.",
         "parts": [
           {
             "id": 1,
             "title": "Alinhar quina branca - Situação 1",
             "image": "/images/align-white-corner-one.png",
-            "description": "Se você encontrar um canto posicionado no topo do cubo exatamente como mostrado na imagem, faça esta fórmula: D, Q, Q, 'D. Isso colocará a cor branca na terceira camada. Se você encontrar uma peça já na terceira camada, vá para a parte 4"
+            "description": "Se a quina correta estiver na posição superior da frente à direita com o branco voltado para cima, faça esta fórmula: D, Q, Q, 'D. O branco ficará voltado para uma lateral. Gire a face superior, se necessário, para colocar a quina novamente acima do espaço correto e prossiga para o encaixe."
           },
           {
             "id": 2,
             "title": "Alinhar quina branca - Situação 2",
             "image": "/images/align-white-corner-two.png",
-            "description": "Se você encontrar um canto posicionado na primeira camada do cubo exatamente como mostrado na imagem, faça esta fórmula: D, 'Q, 'D. Isso colocará a cor branca na terceira camada. Se você encontrar uma peça já na terceira camada, vá para a parte 4"
+            "description": "Se a quina branca estiver presa de forma incorreta na camada inferior, posicione essa quina na frente à direita e faça esta fórmula: D, 'Q, 'D. Ela sairá para a camada superior; encontre o espaço definido pelas suas outras duas cores."
           },
           {
             "id": 3,
             "title": "Alinhar quina branca - Situação 3",
             "image": "/images/align-white-corner-three.png",
-            "description": "Se você encontrar um canto posicionado na parte inferior do cubo, mas as outras duas cores não estiverem alinhadas com os outros 2 centros, posicione o cubo como na imagem e faça esta fórmula: D, 'Q, 'D. Isso colocará a cor branca na terceira camada. Se você encontrar uma peça já na terceira camada, vá para a parte 4"
+            "description": "Uma quina branca que já está na base pode estar na posição errada, mesmo que o branco esteja para baixo. Se as cores laterais não coincidirem com os dois centros, posicione-a na frente à direita e faça esta fórmula: D, 'Q, 'D. O espaço correto deve ser determinado pelas três cores da quina."
           },
           {
             "id": 4,
             "title": "Alinhando a quina branca na face branca",
             "image": "/images/align-white-corner-on-face.png",
-            "description": "Com um dos cantos brancos já alinhados na terceira camada, você precisa pegar a cor lateral do canto branco que já está na terceira camada e alinhar com o centro da mesma cor, como no exemplo da imagem o vermelho, você pode fazer isso com o movimento Q, isso se o cubo estiver posicionado da mesma forma na imagem, faça essa fórmula: D, Q, 'D, isso vai deixar a quina branca na face branca"
+            "description": "Gire a face superior até que a quina esteja diretamente acima do espaço correto, na frente à direita. Se o branco estiver voltado para a direita, alinhe a cor da frente com o centro da frente e faça esta fórmula: D, Q, 'D. Se o branco estiver voltado para a frente, alinhe a cor à direita com seu centro e use a fórmula espelhada: 'W, 'Q, W. Se o branco estiver no topo, volte à situação 1. Repita para as quatro quinas e confira a cruz branca após cada encaixe."
           },
           {
             "id": 5,
             "title": "Primeira camada finalizada",
             "image": "/images/first-layer-finished.png",
-            "description": "Após completar o passo anterior com todos os cantos brancos, o cubo terá sua face e a primeira camada finalizada, conforme mostra a imagem"
+            "description": "A face branca deve estar completa e a primeira linha das quatro laterais deve coincidir com os centros. Se alguma quina branca estiver na posição errada, retire-a pela situação 3 e encaixe de novo."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/tpnbwqHFyCw"
@@ -75,31 +75,31 @@
       {
         "id": 3,
         "title": "Terceiro passo - Segunda camada",
-        "description": "Nesse passo precisamos alinhar os meios da segunda camada, para isso precisamos ter meios na terceira camada que nenhuma das duas cores seja amarela. Se todos estiverem amarelos, siga a primeira parte desta etapa, caso contrário, continue com a segunda parte",
+        "description": "Com a primeira camada branca pronta, procure no topo um meio que não tenha amarelo. Alinhe a cor lateral do meio com seu centro. A outra cor determina se ele entra pela direita ou pela esquerda. Se nenhum meio estiver disponível, retire um meio incorreto da camada do meio.",
         "parts": [
           {
             "id": 1,
             "title": "Coloque um meio sem amarelo na terceira camada",
             "image": "/images/place-middle-without-yellow.png",
-            "description": "Se você não tem nenhum meio sem amarelo na terceira camada, mas tem um meio errado na segunda camada como mostrado na imagem, posicione o cubo como mostrado na imagem e faça esta fórmula: D, 'Q, ' D, 'Q, 'W, Q, W. Isso pegará o meio da segunda camada e o colocará na terceira camada"
+            "description": "Se não houver nenhum meio sem amarelo na camada superior, escolha um meio incorreto da camada intermediária e posicione-o na frente à direita. Faça esta fórmula: D, 'Q, 'D, 'Q, 'W, Q, W. O meio que estava no lugar errado irá para cima sem desfazer a camada branca."
           },
           {
             "id": 2,
             "title": "Alinhe o meio com o centro lateral",
             "image": "/images/place-middle-without-yellow-center.png",
-            "description": "Com o meio que não tem amarelo na terceira camada, precisamos alinhar a cor da lateral da pe]a com o centro da lateral, como no exemplo da imagem:"
+            "description": "Escolha um meio sem amarelo na camada superior. Gire somente o topo até que sua cor lateral coincida com o centro da face que está à sua frente. Observe a cor voltada para cima: é ela que determina se a peça entra à direita ou à esquerda."
           },
           {
             "id": 3,
             "title": "Alinhe o meio no lugar correto",
             "image": "/images/place-middle-without-yellow-correct-place.png",
-            "description": "Com o meio alinhado com o centro lateral, precisamos colocar esse meio no lugar correto, mas para isso existem duas variantes, se a cor de cima (verde no exemplo da imagem) for a mesma do centro da direita (como no exemplo da imagem), siga esta fórmula: Q, D, 'Q, 'D, 'Q, 'W, Q, W. Se for à esquerda, siga esta fórmula: 'Q, A, Q , 'A, Q, W, 'Q, 'W"
+            "description": "Se a cor de cima coincidir com o centro da direita, use esta fórmula: Q, D, 'Q, 'D, 'Q, 'W, Q, W. Se coincidir com o centro da esquerda, use a fórmula espelhada: 'Q, 'A, Q, A, Q, W, 'Q, 'W. Após executar toda a fórmula, confira se a camada branca permaneceu intacta e o meio entrou no espaço correto."
           },
           {
             "id": 4,
             "title": "Segunda camada finalizada",
             "image": "/images/second-layer-finished.png",
-            "description": "Depois de terminar essas fórmulas com todo o meio que não tem amarelo, você finaliza a segunda camada, ficando como mostra a imagem:"
+            "description": "Confira a face branca e as duas camadas inferiores das quatro laterais. Se restar um meio invertido ou trocado na camada intermediária, retire-o pela primeira parte e volte a encaixá-lo."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/uB1szuiQETQ"
@@ -107,25 +107,25 @@
       {
         "id": 4,
         "title": "Quarto passo - Cruz amarela",
-        "description": "Nesta etapa você precisa ter uma cruz amarela no topo do cubo como na imagem da última parte desta etapa, se você já tiver esta cruz amarela, pode passar para a próxima etapa",
+        "description": "Conte apenas os quatro meios do topo. Precisamos fazer uma cruz amarela; as quinas podem ter qualquer cor nessa etapa. Se a cruz já estiver pronta, passe para a face amarela.",
         "parts": [
           {
             "id": 1,
             "title": "Apenas centro amarelo",
             "image": "/images/only-yellow-center.png",
-            "description": "Nesta parte, se você tiver apenas o centro amarelo e nenhum meio amarelo estiver voltado para cima, faça esta fórmula: W, D, Q, 'D, 'Q, 'W. Caso contrário, você pode prosseguir para a próxima parte"
+            "description": "Se apenas o centro estiver amarelo entre os meios do topo, aplique esta fórmula: W, D, Q, 'D, 'Q, 'W. Confira o novo desenho antes de continuar. Não conte as quinas amarelas."
           },
           {
             "id": 2,
             "title": "L reverso amarelo",
             "image": "/images/reverse-yellow-l.png",
-            "description": "Nesta parte você precisa posicionar o cubo como mostra a imagem e fazer esta fórmula: W, D, Q, 'D, 'Q, 'W"
+            "description": "Se dois meios amarelos formarem um L, gire somente o topo até que os dois meios amarelos fiquem atrás e à esquerda, como na imagem. Faça esta fórmula: W, D, Q, 'D, 'Q, 'W. Confira o padrão resultante."
           },
           {
             "id": 3,
             "title": "Linha amarela",
             "image": "/images/yellow-line.png",
-            "description": "Nesta parte você precisa posicionar o cubo como mostra a imagem e fazer esta fórmula: W, D, Q, 'D, 'Q, 'W"
+            "description": "Se os dois meios amarelos formarem uma linha, gire somente o topo até que a linha fique horizontal, da esquerda para a direita. Faça esta fórmula: W, D, Q, 'D, 'Q, 'W."
           },
           {
             "id": 4,
@@ -139,7 +139,7 @@
       {
         "id": 5,
         "title": "Quinto passo - Face amarela",
-        "description": "Nesta fase podemos ter várias variantes da face amarela, com a lista de variantes você pode verificar qual é o seu caso e seguir a fórmula, se já estiver igual a imagem da última parte desta etapa, você pode passar para a próxima etapa",
+        "description": "Com a cruz amarela pronta, compare as quatro quinas com os sete desenhos. Os pequenos adesivos desenhados fora do topo indicam amarelo em uma face lateral escondida. Gire somente a camada superior até reproduzir exatamente um dos desenhos, execute a fórmula daquele caso e compare novamente. Pode ser necessário repetir até três vezes.",
         "parts": [
           {
             "id": 1,
@@ -174,7 +174,7 @@
           {
             "id": 6,
             "title": "Face amarela - Situação 6",
-            "image": "/images/yellow-face-situation-6.png",
+            "image": "/images/3x3-yellow-face-situation-6-corrected.png",
             "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
           },
           {
@@ -195,25 +195,25 @@
       {
         "id": 6,
         "title": "Sexto passo - Quinas",
-        "description": "Nesta etapa precisamos alinhar todos os cantos com seus centros ao mesmo tempo, se já estiver da mesma forma que a imagem da última parte desta etapa, você pode passar para a próxima etapa",
+        "description": "Com toda a face amarela orientada, precisamos posicionar as quinas da camada superior. Observe os adesivos laterais das duas quinas de cada face. Um par da mesma cor funciona como referência, mesmo se a cor ainda não coincidir com o centro.",
         "parts": [
           {
             "id": 1,
             "title": "Quinas - Situação 1",
             "image": "/images/corners-situation-1.png",
-            "description": "Nesta situação, onde não temos nenhum par de cantos da mesma cor na mesma face mostrada na imagem, siga esta fórmula: 🠻, D, 'Q, D, E, E, 'D, Q, D, E, E, D, D"
+            "description": "Se nenhuma lateral tiver um par de quinas da mesma cor, mantenha o amarelo para cima e aplique a fórmula a partir de qualquer face: D, 'S, D, W, W, 'D, S, D, W, W, D, D. Isso cria pelo menos um par. Procure o par e continue na próxima parte."
           },
           {
             "id": 2,
             "title": "Quinas - Situação 2",
             "image": "/images/corners-situation-2.png",
-            "description": "Nesta situação, onde temos pelo menos um par de cantos da mesma cor na mesma face mostrada na imagem, siga esta fórmula com este par de cantos na frente do cubo: 🠻, D, ' Q, D, E, E, 'D, Q, D, E, E, D, D"
+            "description": "Se houver um par de quinas da mesma cor em uma lateral, gire o topo até que o par esteja na frente, mesmo que ainda não corresponda ao centro. Mantenha o amarelo voltado para cima e faça esta fórmula: D, 'S, D, W, W, 'D, S, D, W, W, D, D. Confira os outros pares. Quando cada lateral tiver um par da mesma cor, basta girar o topo para alinhar todos os pares com seus centros."
           },
           {
             "id": 3,
             "title": "Quinas finalizadas",
             "image": "/images/corners-finished.png",
-            "description": "No final precisamos ter o cubo assim:"
+            "description": "As duas quinas superiores de cada lateral precisam coincidir com o centro dessa face. Se todas as laterais já tiverem pares, mas as cores não coincidirem com os centros, gire o topo até alinhar os quatro pares."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/mSHSU84BTwI"
@@ -221,31 +221,31 @@
       {
         "id": 7,
         "title": "Sétimo passo - Meios (Final)",
-        "description": "Nesta etapa, precisamos alinhar todos os meios com seus centros ao mesmo tempo",
+        "description": "A face amarela e todas as quinas já devem estar no lugar correto. Falta permutar os quatro meios do topo. Uma face lateral completa serve de referência para as fórmulas seguintes.",
         "parts": [
           {
             "id": 1,
             "title": "Meios - SItuação 1",
             "image": "/images/corners-finished.png",
-            "description": "Nesta situação, onde não temos faces laterais completas, como na imagem, você precisa seguir esta fórmula de qualquer posição do cubo: W, W, Q, 'D, 'A, W, W, D , A, Q, W, W"
+            "description": "Se a face amarela e as quinas estiverem alinhadas, mas nenhuma lateral estiver completa, mantenha o amarelo no topo e faça esta fórmula de qualquer posição: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. Depois procure uma face lateral completa."
           },
           {
             "id": 2,
             "title": "Meios - SItuação 2",
             "image": "/images/middles-situation-2.png",
-            "description": "Com face lateral completa igual a mostrada na imagem, dependendo das posições das peças tem fórmulas diferentes onde será apresentado nas próximas 2 partes"
+            "description": "Se uma lateral estiver completa, mantenha o amarelo para cima e considere essa lateral como a face de trás. Use a orientação correspondente às letras dos comandos (consulte o mapa da página de comandos). Não gire somente a camada superior, pois isso desfará o alinhamento das quinas."
           },
           {
             "id": 3,
             "title": "Meios - SItuação 3",
             "image": "/images/middles-situation-3.png",
-            "description": "Com a face lateral completa, alinhe essa face para a parte de trás do cudo, e é preciso verificar se a cor lateral da peça do meio e direita do cubo (azul no exemplo da imagem) é igual à cor central (vermelho no exemplo da imagem), pois no exemplo não é igual, você precisa seguir esta fórmula: W, W, 'Q, 'D, 'A, W, W, D, A, 'Q, W, W"
+            "description": "Com a lateral completa atrás, examine a cor lateral do meio do topo à direita. Se ela não coincidir com o centro da frente, faça esta fórmula: W, W, 'Q, A, 'D, W, W, 'A, D, 'Q, W, W. Confira as seis faces após a fórmula."
           },
           {
             "id": 4,
             "title": "Meios - SItuação 4",
             "image": "/images/middles-situation-4.png",
-            "description": "Com uma face lateral completa, alinhe essa face para a parte de trás do cudo, e é preciso verificar se a cor lateral da peça do meio e direita do cubo (vermelho no exemplo da imagem) é igual à cor central (vermelho no exemplo da imagem), pois no exemplo é igual, você precisa seguir esta fórmula: W, W, Q, 'D, 'A, W, W, D, A, Q, W, W"
+            "description": "Com a lateral completa atrás, se a cor lateral do meio do topo à direita coincidir com o centro da frente, faça esta fórmula: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. Os três meios restantes serão permutados."
           },
           {
             "id": 5,
@@ -261,31 +261,31 @@
       {
         "id": 1,
         "title": "First step - White Cross",
-        "description": "At this stage, we need to make a white cross under the cube, remembering that for better teaching we will always leave the cube with the white center facing down by default",
+        "description": "Build the white cross on the bottom. Start with yellow on top and white on the bottom. First make a daisy: four edges with white facing up around the yellow center. Corners are not part of the daisy.",
         "parts": [
           {
             "id": 1,
             "title": "White Cross on Yellow center",
             "image": "/images/white-cross-yellow-center.png",
-            "description": "This part has no formula, it needs greater intuition to leave the pieces in the correct position, but a tip is to always remember the 6 movements of the faces available in the cube"
+            "description": "Look only for edges containing white. Preserve existing white petals by turning U to free the destination before lifting another edge. If white faces down, turn the side containing that edge twice. If white faces a side (for example, white on the front-right edge), turn the adjacent face to lift white to the top (R in this example). If an edge is on the top or bottom with white facing a side, turn that side a quarter turn to bring it to the middle, then lift it using the adjacent face. Repeat until there are four white petals."
           },
           {
             "id": 2,
             "title": "Middle White Aligned With Side Center",
             "image": "/images/white-cross-center-alignment.png",
-            "description": "In this part you will need to align the second color of the middle white with any side center, as shown in the image where two were aligned, but you can do it in just one and move on to the next part and then come back to that part to do the other white pieces"
+            "description": "Choose one white petal and look at its other color on the side. Turn only the top face until that color is above the matching side center. White must remain facing up. Complete the next part for this edge before aligning another."
           },
           {
             "id": 3,
             "title": "Final movements",
             "image": "/images/white-cross-movements.png",
-            "description": "In this part you will need to move the already aligned white pieces with the center down 2 times, as shown in the image, you need to do this for all white pieces aligned with the center"
+            "description": "With the white edge and its other color aligned, turn the corresponding side face twice (180°). For example, with the red-white edge aligned at the front, perform F2. White moves to the bottom and its other color stays aligned. Repeat the last two operations for all four edges."
           },
           {
             "id": 4,
             "title": "Final",
             "image": "/images/white-cross-final.png",
-            "description": "At the end of these movements, the result has to be this:"
+            "description": "Check the cross on the bottom and also verify that the side sticker of each white edge matches its center on all four sides. An entirely white cross can still be in the wrong order."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/CNHOWsQes7w",
@@ -294,37 +294,37 @@
       {
         "id": 2,
         "title": "Second step - First layer",
-        "description": "In this step we need to finish the first layer, for that we will be faced with some situations to align the corners, the steps below explain each one of them",
+        "description": "The white cross must match all four side centers. Find a white corner, identify its other two colors, and put it in the top layer directly above its correct slot. For the formulas, hold that slot at front-right.",
         "parts": [
           {
             "id": 1,
             "title": "Align white corner - Situation 1",
             "image": "/images/align-white-corner-one.png",
-            "description": "If you find a corner positioned at the top of the cube exactly as shown in the image, do this formula: D, Q, Q, 'D. This will place the white color on the third layer. If you find a piece already in the third layer, go to part 4"
+            "description": "If the correct corner is at the top-front-right with white facing up, perform this formula: D, Q, Q, 'D. White will face a side. Turn the top, if needed, to place the corner above its correct slot again and proceed with insertion."
           },
           {
             "id": 2,
             "title": "Align white corner - Situation 2",
             "image": "/images/align-white-corner-two.png",
-            "description": "If you find a corner positioned at the first layer of the cube exactly as shown in the image, do this formula: D, 'Q, 'D. This will place the white color on the third layer. If you find a piece already in the third layer, go to part 4"
+            "description": "If a white corner is incorrectly stuck in the bottom layer, place it at front-right and perform this formula: D, 'Q, 'D. It will move into the top layer; find its slot using its other two colors."
           },
           {
             "id": 3,
             "title": "Align white corner - Situation 3",
             "image": "/images/align-white-corner-three.png",
-            "description": "If you find a corner positioned at the bottom of the cube but the other two colors are not aligned with the other 2 centers, position the cube as in the image and do this formula: D, 'Q, 'D. This will place the white color on the third layer. If you find a piece already in the third layer, go to part 4"
+            "description": "A white corner already on the bottom can still be in the wrong position, even when white faces down. If its side colors do not match both centers, place it at front-right and perform this formula: D, 'Q, 'D. Determine the correct slot from all three corner colors."
           },
           {
             "id": 4,
             "title": "Aligning the white corner on the white face",
             "image": "/images/align-white-corner-on-face.png",
-            "description": "With one of the white corners already aligned in the third layer, you need to take the side color of the white corner that is already in the third layer and align with the center of the same color, as in the example of the image the red can do this with the furniture Q, This done and with the cube positioned the same way in the image make this formula: D, Q, 'D, this will leave the white corner on the white face"
+            "description": "Turn the top until the corner is directly above its correct front-right slot. If white faces right, match the front sticker to the front center and perform this formula: D, Q, 'D. If white faces front, match the right sticker to its center and use the mirror formula: 'W, 'Q, W. If white faces up, return to situation 1. Repeat for all four corners and verify the white cross after each insertion."
           },
           {
             "id": 5,
             "title": "First layer finished",
             "image": "/images/first-layer-finished.png",
-            "description": "After completing the previous step with all the white corners, the cube will have its face and the first layer finished, as shown in the image"
+            "description": "The white face must be complete and the first row on all four sides must match the centers. If a white corner is in the wrong slot, eject it using situation 3 and insert it again."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/tpnbwqHFyCw"
@@ -332,31 +332,31 @@
       {
         "id": 3,
         "title": "Third step - Second layer",
-        "description": "In this step we need to align the middles of the second layer, for this we need to have means in the third layer that none of the two colors is yellow. If all are yellow, follow the first part of this step, if not, continue with the second part",
+        "description": "With the white first layer finished, look for a top-layer edge without yellow. Match its side color to the corresponding center. The other color determines whether it goes into the right or left slot. If none is available, eject an incorrect middle-layer edge.",
         "parts": [
           {
             "id": 1,
             "title": "Place a middle without yellow in the third layer",
             "image": "/images/place-middle-without-yellow.png",
-            "description": "If you don't have any middle without yellow in the third layer, but you have a wrong middle in the second layer as shown in the image, position the cube as shown in the image and do this formula: D, 'Q, 'D, 'Q, 'W, Q, W. This will take the middle of the second layer and put it on the third layer"
+            "description": "If there are no top edges without yellow, select an incorrect middle-layer edge and place it at front-right. Perform this formula: D, 'Q, 'D, 'Q, 'W, Q, W. The incorrect edge moves to the top while the white layer stays intact."
           },
           {
             "id": 2,
             "title": "Align the middle with the side center",
             "image": "/images/place-middle-without-yellow-center.png",
-            "description": "With the middle that doesn't have yellow in the third layer, we need to align the color of the side with the center side, as in the image example:"
+            "description": "Choose a top-layer edge without yellow. Turn only the top until its side color matches the center facing you. Look at the color facing up: it determines whether the edge goes to the right or to the left."
           },
           {
             "id": 3,
             "title": "Align the middle in the correct place",
             "image": "/images/place-middle-without-yellow-correct-place.png",
-            "description": "With the middle aligned with the lateral center, we need to place this middle in the correct place, but for that there are two variants, if the top color (green in the example of the image) is the same as the center of the right (as in the example of the image) , follow this formula: Q, D, 'Q, 'D, 'Q, 'W, Q, W. If it's to the left, follow this formula: 'Q, A, Q, 'A, Q, W, 'Q, 'W"
+            "description": "If the top color matches the right center, perform this formula: Q, D, 'Q, 'D, 'Q, 'W, Q, W. If it matches the left center, use the mirror formula: 'Q, 'A, Q, A, Q, W, 'Q, 'W. After completing the formula, check that the white layer remained intact and the edge entered the correct slot."
           },
           {
             "id": 4,
             "title": "Second layer finished",
             "image": "/images/second-layer-finished.png",
-            "description": "After finishing these formulas with all the middle that don't have yellow, you finish the second layer, looking as shown in the image:"
+            "description": "Check the white face and the bottom two layers on all four sides. If a middle-layer edge remains flipped or misplaced, eject it using the first part and insert it again."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/uB1szuiQETQ"
@@ -364,25 +364,25 @@
       {
         "id": 4,
         "title": "Fourth step - Yellow cross",
-        "description": "In this step you need to have a yellow cross at the top of the cube as in the image of the last part of this step, if you already have this yellow cross, you can move on to the next step",
+        "description": "Count only the four top edges. Form a yellow cross; the corners may show any color at this stage. If the cross is already complete, move on to the yellow face.",
         "parts": [
           {
             "id": 1,
             "title": "Only yellow center",
             "image": "/images/only-yellow-center.png",
-            "description": "In this part, if you only have the yellow center and no yellow middle is facing up, do this formula: W, D, Q, 'D, 'Q, 'W. If not, you can proceed to the next part"
+            "description": "If none of the top edges faces yellow up, apply this formula: W, D, Q, 'D, 'Q, 'W. Check the new pattern before proceeding. Do not count yellow corners."
           },
           {
             "id": 2,
             "title": "Reverse yellow L",
             "image": "/images/reverse-yellow-l.png",
-            "description": "In this part you need to position the cube as shown in the image and make this formula: W, D, Q, 'D, 'Q, 'W"
+            "description": "If two yellow edges form an L, turn only the top until the yellow edges are at the back and left as in the image. Perform this formula: W, D, Q, 'D, 'Q, 'W. Check the resulting pattern."
           },
           {
             "id": 3,
             "title": "Yellow line",
             "image": "/images/yellow-line.png",
-            "description": "In this part you need to position the cube as shown in the image and make this formula: W, D, Q, 'D, 'Q, 'W"
+            "description": "If the two yellow edges form a line, turn only the top so the line is horizontal, from left to right. Perform this formula: W, D, Q, 'D, 'Q, 'W."
           },
           {
             "id": 4,
@@ -396,7 +396,7 @@
       {
         "id": 5,
         "title": "Five step - Yelloy face",
-        "description": "At this stage we can have several variants of the yellow face, with the list of variants you can only verify which is your case and follow the formula, if it is already the same way as the image of the last part of this step, you can move on to the next step",
+        "description": "With the yellow cross complete, compare all four corners with the seven diagrams. Small stickers drawn outside the top indicate yellow on a hidden side. Turn only the top layer until it matches one diagram exactly, apply that case’s formula and compare again. Up to three repetitions may be necessary.",
         "parts": [
           {
             "id": 1,
@@ -431,7 +431,7 @@
           {
             "id": 6,
             "title": "Yellow face - Situation 6",
-            "image": "/images/yellow-face-situation-6.png",
+            "image": "/images/3x3-yellow-face-situation-6-corrected.png",
             "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
           },
           {
@@ -452,25 +452,25 @@
       {
         "id": 6,
         "title": "Sixth step - Corners",
-        "description": "In this step we need to align all the corners with their centers at the same time, if it is already the same way as the image of the last part of this step, you can move on to the next step",
+        "description": "With the yellow face oriented, position the top-layer corners. Look at the side stickers of the two corners on each face. A matching pair is your reference, even if its color does not yet match the center.",
         "parts": [
           {
             "id": 1,
             "title": "Corners - Situation 1",
             "image": "/images/corners-situation-1.png",
-            "description": "In this situation, where we don't have any pair of corners of the same color on the same face as shown in the image, follow this formula: 🠻, D, 'Q, D, E, E, 'D, Q, D, E, E, D ,D"
+            "description": "If no side has a matching pair of corner stickers, keep yellow on top and apply this formula from any front: D, 'S, D, W, W, 'D, S, D, W, W, D, D. This creates at least one matching pair. Find that pair and continue to the next part."
           },
           {
             "id": 2,
             "title": "Corners - Situation 2",
             "image": "/images/corners-situation-2.png",
-            "description": "In this situation, where we have at least one pair of corners of the same color on the same face as shown in the image, follow this formula with this pair of corners in front of the cube also in the image: 🠻, D, 'Q, D, E, E , 'D, Q, D, E, E, D, D"
+            "description": "If a side has a matching corner pair, turn the top until that pair is at the front, even if it does not yet match the center. Keep yellow facing up and perform this formula: D, 'S, D, W, W, 'D, S, D, W, W, D, D. Check the other pairs. Once every side has a matching pair, turn the top to align all pairs with their centers."
           },
           {
             "id": 3,
             "title": "Corners finished",
             "image": "/images/corners-finished.png",
-            "description": "In the end we need to have the cube like this:"
+            "description": "Both upper corners on every side must match that face’s center. If every side already has matching pairs but their colors do not match the centers, turn the top until all four pairs align."
           }
         ],
         "videoURLOne": "https://www.youtube.com/embed/mSHSU84BTwI"
@@ -478,31 +478,31 @@
       {
         "id": 7,
         "title": "Seventh step - Middles (Final)",
-        "description": "In this step we need to align all the middles with their centers at the same time",
+        "description": "The yellow face and all corners must already be in their correct positions. Only the four top edges remain to be permuted. A completed side face is the reference for the following formulas.",
         "parts": [
           {
             "id": 1,
             "title": "Middles - Situation 1",
             "image": "/images/corners-finished.png",
-            "description": "In this situation, where we don't have any completed side faces, like in the picture, you need to follow this formula from any position of the cube: W, W, Q, 'D, 'A, W, W, D, A, Q, W, W"
+            "description": "If the yellow face and corners are aligned but no side is complete, keep yellow on top and apply this formula from any front: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. Then look for a completed side."
           },
           {
             "id": 2,
             "title": "Middles - Situation 2",
             "image": "/images/middles-situation-2.png",
-            "description": "With a complete side face the same as shown in the image, depending on the positions of the pieces it has different formulas where it will be presented in the next 2 parts"
+            "description": "If one side is complete, keep yellow up and treat that side as the back face. Use the matching command orientation (see the map on the game commands page). Do not turn only the top layer, as that would misalign the corners."
           },
           {
             "id": 3,
             "title": "Middles - Situation 3",
             "image": "/images/middles-situation-3.png",
-            "description": "With a complete side face, you need to check if the middle piece color and right of the cube (blue in the image example) is the same as the center color (red in the image example), as in the example it is not equal, you need to follow this formula : W, W, 'Q, 'D, 'A, W, W, D, A, 'Q, W, W"
+            "description": "With the completed side at the back, examine the side color of the top-right edge. If it does not match the front center, perform this formula: W, W, 'Q, A, 'D, W, W, 'A, D, 'Q, W, W. Check all six faces after the formula."
           },
           {
             "id": 4,
             "title": "Middles - Situation 4",
             "image": "/images/middles-situation-4.png",
-            "description": "With a complete side face, you need to check if the middle color on the right of the cube (better red in the image example) is the same as the center color (red in the image example), as in the example it is the same, you need to follow this formula: W, W, Q, 'D, 'A, W, W, D, A, Q, W, W"
+            "description": "With the completed side at the back, if the side color of the top-right edge matches the front center, perform this formula: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. The three remaining edges will be permuted."
           },
           {
             "id": 5,

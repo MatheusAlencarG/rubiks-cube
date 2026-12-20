@@ -20,7 +20,7 @@ interface CubeSessionValue {
   togglePause: () => void;
   loadGame: (game: SavedGame) => void;
   refresh: () => void;
-  selectCubeType: (type: CubeType) => void;
+  selectCubeType: (type: CubeType, options?: { interruptAnimation?: boolean }) => void;
   toggleFreeMode: () => void;
   turnLayer: (face: Face, depth: number, inverse: boolean) => void;
   undoMove: () => void;

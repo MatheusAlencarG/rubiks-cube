@@ -8,14 +8,14 @@ import PreferencesDialog from '../features/preferences/PreferencesDialog';
 import TutorialNavigationProvider from '../features/tutorial/TutorialNavigationProvider';
 import { PreferencesContext } from '../features/preferences/PreferencesContext';
 import CubeSizeSelector from '../shared/ui/CubeSizeSelector';
+import { tutorialCubeType } from '../features/tutorial/useTutorials';
 
 function AppLayout() {
   const { currentLanguage, allLanguages } = useContext(PreferencesContext).language;
   const { projectTitle } = allLanguages[currentLanguage].global;
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const requestedSize = new URLSearchParams(search).get('cube');
-  const tutorialSize = requestedSize === '4x4' || requestedSize === '5x5' ? requestedSize : '3x3';
+  const tutorialSize = tutorialCubeType(search);
   const tutorial =
     pathname === '/' || pathname === '/tutorial' || pathname.startsWith('/tutorial/');
   const en = currentLanguage === 'en-us';
@@ -47,16 +47,7 @@ function AppLayout() {
               <p role="status">{currentLanguage === 'en-us' ? 'Loading…' : 'Carregando…'}</p>
             }
           >
-            {tutorial && tutorialSize !== '3x3' ? (
-              <section
-                aria-label={`Tutorial ${tutorialSize}`}
-                className="flex w-full flex-1 items-center justify-center"
-              >
-                <h2 className="text-lg font-semibold">Tutorial {tutorialSize}</h2>
-              </section>
-            ) : (
-              <Outlet />
-            )}
+            <Outlet />
           </Suspense>
           <AppFooter />
         </TutorialNavigationProvider>

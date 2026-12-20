@@ -110,9 +110,9 @@ export default function CubeProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  function selectCubeType(type: CubeType) {
+  function selectCubeType(type: CubeType, { interruptAnimation = false } = {}) {
     const { session } = latest.current;
-    if (busy.current || session.cubeType === type) return;
+    if ((!interruptAnimation && busy.current) || session.cubeType === type) return;
 
     const preset = activePreset?.cubeType === type ? activePreset : null;
     replace(
@@ -173,6 +173,7 @@ export default function CubeProvider({ children }: { children: ReactNode }) {
       refresh();
       animateSequence(start, moves, session);
     } catch (failure) {
+      if (latest.current.session !== session) return;
       busy.current = false;
       setIsBusy(false);
       setError({ message: (failure as Error).message });

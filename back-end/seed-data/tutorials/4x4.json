@@ -1,0 +1,774 @@
+{
+  "parts": {
+    "pt-br": {
+      "title": "Partes do cubo 4x4",
+      "description": "Vamos identificar as peças antes de reduzir o cubo. As áreas cinzas nas imagens representam peças que ainda não precisamos resolver.",
+      "parts": [
+        {
+          "title": "Quinas",
+          "description": "São 8 peças com três cores. As quinas indicam quais cores precisam ficar lado a lado.",
+          "image": "/images/4x4-corner.png"
+        },
+        {
+          "title": "Meios (arestas)",
+          "description": "Cada meio completo é formado por 2 peças de duas cores. Temos 12 grupos para montar.",
+          "image": "/images/4x4-edges.png"
+        },
+        {
+          "title": "Centros",
+          "description": "São quatro peças por face. Nenhuma é fixa, por isso use as quinas para descobrir a ordem das cores.",
+          "image": "/images/4x4-centers.png"
+        },
+        {
+          "title": "Ordem das cores",
+          "description": "No padrão do jogo, branco fica oposto ao amarelo, vermelho ao laranja e verde ao azul. Com amarelo em cima e vermelho na frente, verde fica à direita.",
+          "image": "/images/4x4-solved-centers.png"
+        },
+        {
+          "title": "Cubo reduzido",
+          "description": "Depois de montar os seis centros e os doze meios, cada grupo de 2 peças de uma aresta funciona como um único meio do 3x3.",
+          "image": "/images/4x4-reduced.png"
+        }
+      ],
+      "videos": []
+    },
+    "en-us": {
+      "title": "Parts of the 4x4 cube",
+      "description": "Identify the pieces before reducing the cube. Gray areas in the images represent pieces that do not need to be solved yet.",
+      "parts": [
+        {
+          "title": "Corners",
+          "description": "There are 8 pieces with three colors. The corners tell you which colors must be adjacent.",
+          "image": "/images/4x4-corner.png"
+        },
+        {
+          "title": "Edges",
+          "description": "Each complete edge consists of 2 two-color pieces. There are 12 groups to assemble.",
+          "image": "/images/4x4-edges.png"
+        },
+        {
+          "title": "Centers",
+          "description": "There are four pieces per face. None is fixed, so use the corners to determine the color order.",
+          "image": "/images/4x4-centers.png"
+        },
+        {
+          "title": "Color scheme",
+          "description": "In the game’s standard scheme, white is opposite yellow, red opposite orange, and green opposite blue. With yellow on top and red in front, green is on the right.",
+          "image": "/images/4x4-solved-centers.png"
+        },
+        {
+          "title": "Reduced cube",
+          "description": "Once the six centers and twelve edges are formed, each group of 2 edge pieces works as one edge of a 3x3.",
+          "image": "/images/4x4-reduced.png"
+        }
+      ],
+      "videos": []
+    }
+  },
+  "steps": {
+    "pt-br": [
+      {
+        "id": 1,
+        "title": "Primeiro passo - Centros",
+        "description": "Monte os seis centros de 2×2. Para que as fórmulas das camadas funcionem na posição padrão do jogo, deixe amarelo em cima, branco embaixo, vermelho na frente, verde à direita, laranja atrás e azul à esquerda.",
+        "parts": [
+          {
+            "title": "Monte uma barra de centro",
+            "description": "Escolha uma cor (vamos usar amarelo). Junte duas peças de centro da mesma cor em uma coluna, usando giros externos para posicioná-las e internos para aproximá-las.",
+            "image": "/images/4x4-center-bar.png"
+          },
+          {
+            "title": "Primeiro centro",
+            "description": "Deixe o centro que está montando em cima. Monte uma barra de 2 peças da mesma cor na coluna interna direita da frente. Use 2R para subir a barra, U ou U2 para afastá-la da coluna, e 2R' para devolver a faixa. Para a coluna interna esquerda, use 2L', gire U de modo a afastar a barra e devolva com 2L. Confira as barras já montadas antes de devolver a faixa.",
+            "image": "/images/4x4-first-center.png"
+          },
+          {
+            "title": "Centro oposto",
+            "description": "Com o amarelo pronto, considere a face branca como topo para montar o centro oposto. Ao encaixar uma barra branca, gire a nova face superior para afastar a barra antes de desfazer o movimento interno, evitando retirar a barra amarela. Ao finalizar os dois centros, eles devem estar em faces opostas; reoriente conforme o próximo passo.",
+            "image": "/images/4x4-opposite-centers.png"
+          },
+          {
+            "title": "Centros laterais",
+            "description": "Considere os dois centros completos como esquerda e direita. Monte mais dois centros que sejam vizinhos, nas quatro faces livres. Use os giros externos para posicionar as peças e a operação subir, afastar e devolver a faixa. Depois reoriente o cubo de modo que os dois centros ainda incompletos fiquem na frente e em cima. Confira os quatro centros prontos no esquema.",
+            "image": "/images/4x4-four-centers-adjacent.png"
+          },
+          {
+            "title": "Dois últimos centros",
+            "description": "Deixe os dois centros incompletos na frente (F) e em cima (U). Se estiverem faltando barras completas, coloque a barra da cor de F na coluna interna esquerda de U e a barra da cor de U na coluna interna direita de F. Faça 2R U2 2R' para trocar as barras preservando os quatro centros restantes. Se restar uma peça do canto do centro incorreta em cada face, gire U e F até que elas fiquem na posição inferior direita de seu quadrado central (caso A). Faça a fórmula A abaixo.<p><kbd>2R U 2L' U' 2R' U 2L U'</kbd></p>Repita conforme necessário, conferindo a posição das peças antes de aplicar cada fórmula.",
+            "image": "/images/4x4-last-centers-corrected.png"
+          },
+          {
+            "title": "Centros finalizados",
+            "description": "Confira as seis cores: amarelo em U, branco em D, vermelho em F, verde em R, laranja em B e azul em L. Cada centro precisa estar uniforme e na ordem correta das quinas. Nas próximas partes sempre devolva uma faixa interna que deslocar os centros.",
+            "image": "/images/4x4-solved-centers.png"
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/GUIdBz8g9G4"]
+      },
+      {
+        "id": 2,
+        "title": "Segundo passo - Meios",
+        "description": "Agora vamos juntar todas as 2 peças de cada meio para reduzir o cubo.",
+        "parts": [
+          {
+            "title": "Encontre peças da mesma aresta",
+            "description": "Procure duas peças com as mesmas duas cores. Posicione uma no meio esquerdo da frente e outra no direito, em alturas diferentes. Gire faces externas para posicionar as peças sem perder os centros. A cor que a peça mostra na frente precisa ser igual à da peça correspondente quando elas forem unidas. Se não for, use a fórmula de inversão da parte 3.",
+            "image": "/images/4x4-edges.png"
+          },
+          {
+            "title": "Junte e guarde o meio",
+            "description": "Use a camada 2 de U ou D para juntar as peças. Por exemplo, quando 2U' reúne as peças na frente à direita, guarde o grupo com R U R' ou R U' R' e devolva a faixa com 2U. Se a união precisar de 2U, devolva com 2U'. Volte à camada Externa antes de cada R ou U sem prefixo. Escolha a direção de U que traga um meio ainda incompleto para a posição de trabalho; assim os meios já guardados ficam intactos. Repita até faltarem apenas dois meios.",
+            "image": "/images/4x4-edge-pair.png"
+          },
+          {
+            "title": "Inverta a orientação de um meio",
+            "description": "Se as duas cores não ficam alinhadas ao girar a faixa interna, posicione o meio que precisa ser invertido na frente à direita. Faça a fórmula e então tente a união novamente.<p><kbd>R U R' F R' F' R</kbd></p> Faça a fórmula apenas com giros externos, mesmo que a camada 2 tenha sido usada antes. Então volte à faixa interna e execute o procedimento de juntar e guardar.",
+            "image": "/images/4x4-edge-pair.png"
+          },
+          {
+            "title": "Últimos dois meios",
+            "description": "Coloque os dois meios que restam à esquerda e à direita da frente, com as peças correspondentes em alturas iguais, como no esquema (letras indicam faces). A fórmula troca as peças necessárias e devolve os centros.<p><kbd>Uw' R U R' F R' F' R Uw</kbd></p> Uw' é U' seguido de 2U'; Uw é U seguido de 2U. Os movimentos no meio da fórmula usam somente a camada Externa. Se as peças correspondentes estiverem em alturas diferentes, use a inversão de um meio antes de preparar os dois últimos meios.",
+            "image": "/images/4x4-last-edges.png"
+          },
+          {
+            "title": "Meios finalizados",
+            "description": "Confira as 12 arestas de 2 peças, todas da mesma combinação de cores. Os centros também devem estar completos. Agora podemos passar para a resolução por camadas.",
+            "image": "/images/4x4-reduced.png"
+          }
+        ],
+        "videos": [
+          "https://www.youtube.com/embed/HB1AF6ohK7o",
+          "https://www.youtube.com/embed/_MtqFznDNBg",
+          "https://www.youtube.com/embed/_7daqHLqfWI"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Terceiro passo - Primeira e segunda camada",
+        "description": "A partir daqui, selecione a camada Externa. As imagens mostram o cubo 4x4 reduzido: cada centro tem 2×2 peças e cada meio tem 2 peças que se movem juntas. Trate todas as linhas internas como uma única camada intermediária. Mantenha amarelo em cima e branco embaixo. Faça a margarida, desça a cruz branca alinhada, encaixe as quatro quinas brancas e depois os meios da camada intermediária.",
+        "parts": [
+          {
+            "id": 1,
+            "title": "Cruz branca — Cruz branca no centro amarelo",
+            "image": "/images/4x4-white-cross-yellow-center.png",
+            "description": "Procure apenas meios que tenham branco. Preserve os meios brancos que já estiverem no topo, usando um giro de U para liberar o espaço de chegada antes de subir outra peça. Se o branco estiver voltado para baixo, gire a face lateral que contém o meio duas vezes. Se estiver voltado para uma lateral (por exemplo, branco na frente e meio entre frente e direita), use o giro da face vizinha para subir o branco ao topo (R neste exemplo). Se a peça estiver no topo ou na base com branco voltado para uma lateral, gire essa face um quarto de volta para colocá-la na camada intermediária e então suba o meio pela face vizinha. Repita até juntar os quatro meios brancos."
+          },
+          {
+            "id": 2,
+            "title": "Cruz branca — Meio branco alinhado com centro lateral",
+            "image": "/images/4x4-white-cross-center-alignment.png",
+            "description": "Escolha um meio branco da margarida e olhe a outra cor, na lateral. Gire somente a face superior até que essa outra cor fique acima do centro lateral da mesma cor. O branco continua apontado para cima. Faça a próxima parte para esse meio antes de alinhar o seguinte."
+          },
+          {
+            "id": 3,
+            "title": "Cruz branca — Movimentos finais",
+            "image": "/images/4x4-white-cross-movements.png",
+            "description": "Com o meio branco e sua segunda cor alinhados, gire a face lateral correspondente duas vezes (180°). Exemplo: com o meio vermelho e branco alinhado na frente, faça F2. O branco desce e a outra cor continua alinhada com seu centro. Repita os dois últimos procedimentos para os quatro meios."
+          },
+          {
+            "id": 4,
+            "title": "Cruz branca — Final",
+            "image": "/images/4x4-white-cross-final.png",
+            "description": "Confira a cruz na base e confira também, nas quatro laterais, se o adesivo de cada meio branco coincide com a cor central. Uma cruz apenas branca pode estar na ordem errada."
+          },
+          {
+            "id": 1,
+            "title": "Primeira camada — Alinhar quina branca - Situação 1",
+            "image": "/images/4x4-align-white-corner-one.png",
+            "description": "Se a quina correta estiver na posição superior da frente à direita com o branco voltado para cima, faça esta fórmula: D, Q, Q, 'D. O branco ficará voltado para uma lateral. Gire a face superior, se necessário, para colocar a quina novamente acima do espaço correto e prossiga para o encaixe."
+          },
+          {
+            "id": 2,
+            "title": "Primeira camada — Alinhar quina branca - Situação 2",
+            "image": "/images/4x4-align-white-corner-two.png",
+            "description": "Se a quina branca estiver presa de forma incorreta na camada inferior, posicione essa quina na frente à direita e faça esta fórmula: D, 'Q, 'D. Ela sairá para a camada superior; encontre o espaço definido pelas suas outras duas cores."
+          },
+          {
+            "id": 3,
+            "title": "Primeira camada — Alinhar quina branca - Situação 3",
+            "image": "/images/4x4-align-white-corner-three.png",
+            "description": "Uma quina branca que já está na base pode estar na posição errada, mesmo que o branco esteja para baixo. Se as cores laterais não coincidirem com os dois centros, posicione-a na frente à direita e faça esta fórmula: D, 'Q, 'D. O espaço correto deve ser determinado pelas três cores da quina."
+          },
+          {
+            "id": 4,
+            "title": "Primeira camada — Alinhando a quina branca na face branca",
+            "image": "/images/4x4-align-white-corner-on-face.png",
+            "description": "Gire a face superior até que a quina esteja diretamente acima do espaço correto, na frente à direita. Se o branco estiver voltado para a direita, alinhe a cor da frente com o centro da frente e faça esta fórmula: D, Q, 'D. Se o branco estiver voltado para a frente, alinhe a cor à direita com seu centro e use a fórmula espelhada: 'W, 'Q, W. Se o branco estiver no topo, volte à situação 1. Repita para as quatro quinas e confira a cruz branca após cada encaixe."
+          },
+          {
+            "id": 5,
+            "title": "Primeira camada — Primeira camada finalizada",
+            "image": "/images/4x4-first-layer-finished.png",
+            "description": "A face branca deve estar completa e a primeira linha das quatro laterais deve coincidir com os centros. Se alguma quina branca estiver na posição errada, retire-a pela situação 3 e encaixe de novo."
+          },
+          {
+            "id": 1,
+            "title": "Segunda camada — Coloque um meio sem amarelo na terceira camada",
+            "image": "/images/4x4-place-middle-without-yellow.png",
+            "description": "Se não houver nenhum meio sem amarelo na camada superior, escolha um meio incorreto da camada intermediária e posicione-o na frente à direita. Faça esta fórmula: D, 'Q, 'D, 'Q, 'W, Q, W. O meio que estava no lugar errado irá para cima sem desfazer a camada branca."
+          },
+          {
+            "id": 2,
+            "title": "Segunda camada — Alinhe o meio com o centro lateral",
+            "image": "/images/4x4-place-middle-without-yellow-center.png",
+            "description": "Escolha um meio sem amarelo na camada superior. Gire somente o topo até que sua cor lateral coincida com o centro da face que está à sua frente. Observe a cor voltada para cima: é ela que determina se a peça entra à direita ou à esquerda."
+          },
+          {
+            "id": 3,
+            "title": "Segunda camada — Alinhe o meio no lugar correto",
+            "image": "/images/4x4-place-middle-without-yellow-correct-place.png",
+            "description": "Se a cor de cima coincidir com o centro da direita, use esta fórmula: Q, D, 'Q, 'D, 'Q, 'W, Q, W. Se coincidir com o centro da esquerda, use a fórmula espelhada: 'Q, 'A, Q, A, Q, W, 'Q, 'W. Após executar toda a fórmula, confira se a camada branca permaneceu intacta e o meio entrou no espaço correto."
+          },
+          {
+            "id": 4,
+            "title": "Segunda camada — Segunda camada finalizada",
+            "image": "/images/4x4-second-layer-finished.png",
+            "description": "Confira a face branca e as duas camadas inferiores das quatro laterais. Se restar um meio invertido ou trocado na camada intermediária, retire-o pela primeira parte e volte a encaixá-lo."
+          },
+          {
+            "title": "Duas camadas finalizadas",
+            "description": "Confira o cubo 4x4: a base branca inteira e todas as linhas laterais abaixo da linha superior devem estar resolvidas.",
+            "image": "/images/4x4-first-layers.png"
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/1zCAOXfOblk"]
+      },
+      {
+        "id": 4,
+        "title": "Quarto passo - Cruz amarela",
+        "description": "A partir daqui, selecione a camada Externa. As imagens mostram o cubo 4x4 reduzido: cada centro tem 2×2 peças e cada meio tem 2 peças que se movem juntas. Trate todas as linhas internas como uma única camada intermediária. Mantenha amarelo em cima e branco embaixo. Conte apenas os quatro meios do topo. Precisamos fazer uma cruz amarela; as quinas podem ter qualquer cor nessa etapa. Se a cruz já estiver pronta, passe para a face amarela.",
+        "parts": [
+          {
+            "title": "Paridade OLL",
+            "description": "Conte os quatro grupos de meios amarelos que apontam para cima, sem contar os centros ou quinas. Se houver apenas um ou três, coloque um grupo amarelo invertido no topo da frente (UF). Selecione a camada indicada antes de cada movimento: um 2 antes da letra é a camada interna; um 2 após a letra indica duas rotações. Execute a fórmula por inteiro e volte à camada Externa. Depois forme a cruz amarela normalmente.<p><kbd>2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2</kbd></p>",
+            "image": "/images/4x4-oll-parity.png"
+          },
+          {
+            "id": 1,
+            "title": "Apenas centro amarelo",
+            "image": "/images/4x4-only-yellow-center.png",
+            "description": "Se apenas o centro estiver amarelo entre os meios do topo, aplique esta fórmula: W, D, Q, 'D, 'Q, 'W. Confira o novo desenho antes de continuar. Não conte as quinas amarelas."
+          },
+          {
+            "id": 2,
+            "title": "L reverso amarelo",
+            "image": "/images/4x4-reverse-yellow-l.png",
+            "description": "Se dois meios amarelos formarem um L, gire somente o topo até que os dois meios amarelos fiquem atrás e à esquerda, como na imagem. Faça esta fórmula: W, D, Q, 'D, 'Q, 'W. Confira o padrão resultante."
+          },
+          {
+            "id": 3,
+            "title": "Linha amarela",
+            "image": "/images/4x4-yellow-line.png",
+            "description": "Se os dois meios amarelos formarem uma linha, gire somente o topo até que a linha fique horizontal, da esquerda para a direita. Faça esta fórmula: W, D, Q, 'D, 'Q, 'W."
+          },
+          {
+            "id": 4,
+            "title": "Cruz amarela terminada",
+            "image": "/images/4x4-yellow-cross-finished.png",
+            "description": "No final precisamos ter o cubo assim:"
+          },
+          {
+            "title": "Cruz no cubo reduzido",
+            "description": "A cruz deve ocupar todo o centro e os quatro grupos de meios amarelos.",
+            "image": "/images/4x4-yellow-cross.png"
+          }
+        ],
+        "videos": [
+          "https://www.youtube.com/embed/o1vN9rdbgd8",
+          "https://www.youtube.com/embed/jGKWja7c77U",
+          "https://www.youtube.com/embed/OQG1w34ioL4"
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Quinto passo - Face amarela",
+        "description": "A partir daqui, selecione a camada Externa. As imagens mostram o cubo 4x4 reduzido: cada centro tem 2×2 peças e cada meio tem 2 peças que se movem juntas. Trate todas as linhas internas como uma única camada intermediária. Mantenha amarelo em cima e branco embaixo. Com a cruz amarela pronta, compare as quatro quinas com os sete desenhos. Os pequenos adesivos desenhados fora do topo indicam amarelo em uma face lateral escondida. Gire somente a camada superior até reproduzir exatamente um dos desenhos, execute a fórmula daquele caso e compare novamente. Pode ser necessário repetir até três vezes.",
+        "parts": [
+          {
+            "id": 1,
+            "title": "Face amarela - Situação 1",
+            "image": "/images/4x4-yellow-face-situation-1.png",
+            "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
+          },
+          {
+            "id": 2,
+            "title": "Face amarela - Situação 2",
+            "image": "/images/4x4-yellow-face-situation-2.png",
+            "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
+          },
+          {
+            "id": 3,
+            "title": "Face amarela - Situação 3",
+            "image": "/images/4x4-yellow-face-situation-3.png",
+            "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
+          },
+          {
+            "id": 4,
+            "title": "Face amarela - Situação 4",
+            "image": "/images/4x4-yellow-face-situation-4.png",
+            "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
+          },
+          {
+            "id": 5,
+            "title": "Face amarela - Situação 5",
+            "image": "/images/4x4-yellow-face-situation-5.png",
+            "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
+          },
+          {
+            "id": 6,
+            "title": "Face amarela - Situação 6",
+            "image": "/images/4x4-yellow-face-situation-6-corrected.png",
+            "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
+          },
+          {
+            "id": 7,
+            "title": "Face amarela - Situação 7",
+            "image": "/images/4x4-yellow-face-situation-7.png",
+            "description": "Nesta parte, verifique se o cubo tem esta configuração de cor e nessa posição, se sim, siga esta fórmula: D, Q, 'D, Q, D, Q, Q, 'D. Depois disso, verifique novamente a configuração de cores do cubo"
+          },
+          {
+            "id": 8,
+            "title": "Face amarela finalizada",
+            "image": "/images/4x4-yellow-face-finished.png",
+            "description": "No final precisamos ter o cubo assim:"
+          },
+          {
+            "title": "Face amarela finalizada",
+            "description": "As quinas, os meios agrupados e todo o centro da face superior devem estar amarelos.",
+            "image": "/images/4x4-yellow-face.png"
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/1vBv6PCrIh0"]
+      },
+      {
+        "id": 6,
+        "title": "Sexto passo - Quinas",
+        "description": "A partir daqui, selecione a camada Externa. As imagens mostram o cubo 4x4 reduzido: cada centro tem 2×2 peças e cada meio tem 2 peças que se movem juntas. Trate todas as linhas internas como uma única camada intermediária. Mantenha amarelo em cima e branco embaixo. Com toda a face amarela orientada, precisamos posicionar as quinas da camada superior. Observe os adesivos laterais das duas quinas de cada face. Um par da mesma cor funciona como referência, mesmo se a cor ainda não coincidir com o centro.",
+        "parts": [
+          {
+            "id": 1,
+            "title": "Quinas - Situação 1",
+            "image": "/images/4x4-corners-situation-1.png",
+            "description": "Se nenhuma lateral tiver um par de quinas da mesma cor, mantenha o amarelo para cima e aplique a fórmula a partir de qualquer face: D, 'S, D, W, W, 'D, S, D, W, W, D, D. Isso cria pelo menos um par. Procure o par e continue na próxima parte."
+          },
+          {
+            "id": 2,
+            "title": "Quinas - Situação 2",
+            "image": "/images/4x4-corners-situation-2.png",
+            "description": "Se houver um par de quinas da mesma cor em uma lateral, gire o topo até que o par esteja na frente, mesmo que ainda não corresponda ao centro. Mantenha o amarelo voltado para cima e faça esta fórmula: D, 'S, D, W, W, 'D, S, D, W, W, D, D. Confira os outros pares. Quando cada lateral tiver um par da mesma cor, basta girar o topo para alinhar todos os pares com seus centros."
+          },
+          {
+            "id": 3,
+            "title": "Quinas finalizadas",
+            "image": "/images/4x4-corners-finished.png",
+            "description": "As duas quinas superiores de cada lateral precisam coincidir com o centro dessa face. Se todas as laterais já tiverem pares, mas as cores não coincidirem com os centros, gire o topo até alinhar os quatro pares."
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/BlwOtdwKSJE"]
+      },
+      {
+        "id": 7,
+        "title": "Sétimo passo - Meios (Final)",
+        "description": "A partir daqui, selecione a camada Externa. As imagens mostram o cubo 4x4 reduzido: cada centro tem 2×2 peças e cada meio tem 2 peças que se movem juntas. Trate todas as linhas internas como uma única camada intermediária. Mantenha amarelo em cima e branco embaixo. A face amarela e todas as quinas já devem estar no lugar correto. Falta permutar os quatro meios do topo. Uma face lateral completa serve de referência para as fórmulas seguintes.",
+        "parts": [
+          {
+            "title": "Paridade PLL",
+            "description": "Com as quinas já alinhadas, se restarem exatamente dois meios trocados (duas laterais completas), há paridade PLL. Se forem opostos, posicione-os no topo da frente (UF) e atrás (UB). Se forem adjacentes, coloque um deles em UF e execute a fórmula; a troca oposta produz um caso normal da etapa dos meios, que pode ser concluído com as fórmulas do 3x3. Se nenhuma lateral estiver completa, aplique primeiro a fórmula normal da situação 1 e confira novamente: uma troca de quatro meios pode virar uma troca de dois. Uw2 significa U2 e 2U2. Volte à camada Externa ao terminar.<p><kbd>2R2 U2 2R2 Uw2 2R2 Uw2 U2</kbd></p>",
+            "image": "/images/4x4-pll-parity.png"
+          },
+          {
+            "id": 1,
+            "title": "Meios - SItuação 1",
+            "image": "/images/4x4-corners-finished.png",
+            "description": "Se a face amarela e as quinas estiverem alinhadas, mas nenhuma lateral estiver completa, mantenha o amarelo no topo e faça esta fórmula de qualquer posição: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. Depois procure uma face lateral completa."
+          },
+          {
+            "id": 2,
+            "title": "Meios - SItuação 2",
+            "image": "/images/4x4-middles-situation-2.png",
+            "description": "Se uma lateral estiver completa, mantenha o amarelo para cima e considere essa lateral como a face de trás. Use a orientação correspondente às letras dos comandos (consulte o mapa da página de comandos). Não gire somente a camada superior, pois isso desfará o alinhamento das quinas."
+          },
+          {
+            "id": 3,
+            "title": "Meios - SItuação 3",
+            "image": "/images/4x4-middles-situation-3.png",
+            "description": "Com a lateral completa atrás, examine a cor lateral do meio do topo à direita. Se ela não coincidir com o centro da frente, faça esta fórmula: W, W, 'Q, A, 'D, W, W, 'A, D, 'Q, W, W. Confira as seis faces após a fórmula."
+          },
+          {
+            "id": 4,
+            "title": "Meios - SItuação 4",
+            "image": "/images/4x4-middles-situation-4.png",
+            "description": "Com a lateral completa atrás, se a cor lateral do meio do topo à direita coincidir com o centro da frente, faça esta fórmula: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. Os três meios restantes serão permutados."
+          },
+          {
+            "id": 5,
+            "title": "Meios finalizados",
+            "image": "/images/4x4-middles-finished.png",
+            "description": "No final precisamos ter o cubo assim:"
+          },
+          {
+            "title": "Cubo finalizado",
+            "description": "Parabéns! As seis faces do cubo 4x4 estão uniformes e todos os centros, meios e quinas estão em suas posições.",
+            "image": "/images/4x4-solved.png"
+          }
+        ],
+        "videos": [
+          "https://www.youtube.com/embed/Ty820-WBkPY",
+          "https://www.youtube.com/embed/HLpAL0nH10M"
+        ]
+      }
+    ],
+    "en-us": [
+      {
+        "id": 1,
+        "title": "First step - Centers",
+        "description": "Build all six 2×2 centers. To use the layer formulas in the game's standard orientation, place yellow on top, white on bottom, red in front, green on the right, orange at the back and blue on the left.",
+        "parts": [
+          {
+            "title": "Build a center bar",
+            "description": "Choose a color (we will use yellow). Join two center pieces of that color in a column, using outer turns to position them and inner turns to bring them together.",
+            "image": "/images/4x4-center-bar.png"
+          },
+          {
+            "title": "First center",
+            "description": "Keep the center being built on top. Build a 2-piece matching bar in the front face's inner-right column. Use 2R to lift it, U or U2 to move it away from the column, and 2R' to restore the slice. For the inner-left column, use 2L', turn U to move the bar away, then restore with 2L. Check the completed bars before restoring the slice.",
+            "image": "/images/4x4-first-center.png"
+          },
+          {
+            "title": "Opposite center",
+            "description": "With yellow complete, treat the white face as the top to build the opposite center. When inserting a white bar, move it away with a turn of the new top before reversing the inner move, so the yellow bar is restored. When both centers are complete, they must be on opposite faces; reorient as in the next step.",
+            "image": "/images/4x4-opposite-centers.png"
+          },
+          {
+            "title": "Side centers",
+            "description": "Treat the two completed centers as left and right. Build two more adjacent centers on the four free faces. Use outer turns to position pieces and lift–move away–restore the slice. Then reorient the cube so the two incomplete centers are in front and on top. Check the four completed centers in the diagram.",
+            "image": "/images/4x4-four-centers-adjacent.png"
+          },
+          {
+            "title": "Last two centers",
+            "description": "Keep the two incomplete centers at front (F) and top (U). If complete bars are missing, place the F-colored bar in U’s inner-left column and the U-colored bar in F’s inner-right column. Perform 2R U2 2R' to exchange the bars, preserving the other four centers. If only one corner-center piece remains incorrect on each face, turn U and F so both are at the bottom-right of their center square (case A). Apply formula A below.<p><kbd>2R U 2L' U' 2R' U 2L U'</kbd></p>Repeat as needed, checking the position of the pieces before applying each formula.",
+            "image": "/images/4x4-last-centers-corrected.png"
+          },
+          {
+            "title": "Centers complete",
+            "description": "Check the six colors: yellow on U, white on D, red on F, green on R, orange on B and blue on L. Each center must be uniform and follow the correct corner color order. In the next parts, always restore an inner slice that disrupts the centers.",
+            "image": "/images/4x4-solved-centers.png"
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/GUIdBz8g9G4"]
+      },
+      {
+        "id": 2,
+        "title": "Second step - Edges",
+        "description": "Now group all 2 pieces of every edge to reduce the cube.",
+        "parts": [
+          {
+            "title": "Find matching edge pieces",
+            "description": "Find two pieces with the same two colors. Place one at the front-left edge and the other at the front-right edge, at different heights. Use outer turns to position the pieces without losing the centers. The front color of the piece must match the corresponding piece when they are joined. If it does not, use the flipping formula in part 3.",
+            "image": "/images/4x4-edges.png"
+          },
+          {
+            "title": "Pair and store the edge",
+            "description": "Use layer 2 of U or D to join the pieces. For example, when 2U' joins the pieces at front-right, store the group with R U R' or R U' R' and restore the slice with 2U. If the pairing requires 2U, restore with 2U'. Select Outer again before each unprefixed R or U. Choose the direction of U that brings an incomplete edge into the working slot, so stored edges stay intact. Repeat until only two edges remain.",
+            "image": "/images/4x4-edge-pair.png"
+          },
+          {
+            "title": "Flip an edge in place",
+            "description": "If the two colors do not match when turning the inner slice, position the edge that needs flipping at the front-right. Perform the formula and then try pairing again.<p><kbd>R U R' F R' F' R</kbd></p> Perform the formula using outer turns only, even if layer 2 was selected earlier. Then return to the inner slice and follow the pairing-and-storing procedure.",
+            "image": "/images/4x4-edge-pair.png"
+          },
+          {
+            "title": "Last two edges",
+            "description": "Place the two remaining edges at front-left and front-right, with matching pieces at the same height, as in the diagram (letters indicate faces). The formula swaps the required pieces and restores the centers.<p><kbd>Uw' R U R' F R' F' R Uw</kbd></p> Uw' means U' followed by 2U'; Uw means U followed by 2U. The middle moves of the formula use only Outer. If the matching pieces are at different heights, use the edge-flipping operation before setting up the last two edges.",
+            "image": "/images/4x4-last-edges.png"
+          },
+          {
+            "title": "Edges complete",
+            "description": "Check all 12 2-piece edges, each with matching colors, and all the completed centers. We can now move on to solving by layers.",
+            "image": "/images/4x4-reduced.png"
+          }
+        ],
+        "videos": [
+          "https://www.youtube.com/embed/HB1AF6ohK7o",
+          "https://www.youtube.com/embed/_MtqFznDNBg",
+          "https://www.youtube.com/embed/_7daqHLqfWI"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Third step - First and second layers",
+        "description": "From here on, select the Outer layer. The diagrams show the reduced 4x4 cube: each center contains 2×2 pieces and each edge has 2 pieces that move together. Treat all inner rows as one middle layer. Keep yellow on top and white on the bottom. Make the daisy, lower the aligned white cross, insert all four white corners and then the middle-layer edges.",
+        "parts": [
+          {
+            "id": 1,
+            "title": "White cross — White Cross on Yellow center",
+            "image": "/images/4x4-white-cross-yellow-center.png",
+            "description": "Look only for edges containing white. Preserve existing white petals by turning U to free the destination before lifting another edge. If white faces down, turn the side containing that edge twice. If white faces a side (for example, white on the front-right edge), turn the adjacent face to lift white to the top (R in this example). If an edge is on the top or bottom with white facing a side, turn that side a quarter turn to bring it to the middle, then lift it using the adjacent face. Repeat until there are four white petals."
+          },
+          {
+            "id": 2,
+            "title": "White cross — Middle White Aligned With Side Center",
+            "image": "/images/4x4-white-cross-center-alignment.png",
+            "description": "Choose one white petal and look at its other color on the side. Turn only the top face until that color is above the matching side center. White must remain facing up. Complete the next part for this edge before aligning another."
+          },
+          {
+            "id": 3,
+            "title": "White cross — Final movements",
+            "image": "/images/4x4-white-cross-movements.png",
+            "description": "With the white edge and its other color aligned, turn the corresponding side face twice (180°). For example, with the red-white edge aligned at the front, perform F2. White moves to the bottom and its other color stays aligned. Repeat the last two operations for all four edges."
+          },
+          {
+            "id": 4,
+            "title": "White cross — Final",
+            "image": "/images/4x4-white-cross-final.png",
+            "description": "Check the cross on the bottom and also verify that the side sticker of each white edge matches its center on all four sides. An entirely white cross can still be in the wrong order."
+          },
+          {
+            "id": 1,
+            "title": "First layer — Align white corner - Situation 1",
+            "image": "/images/4x4-align-white-corner-one.png",
+            "description": "If the correct corner is at the top-front-right with white facing up, perform this formula: D, Q, Q, 'D. White will face a side. Turn the top, if needed, to place the corner above its correct slot again and proceed with insertion."
+          },
+          {
+            "id": 2,
+            "title": "First layer — Align white corner - Situation 2",
+            "image": "/images/4x4-align-white-corner-two.png",
+            "description": "If a white corner is incorrectly stuck in the bottom layer, place it at front-right and perform this formula: D, 'Q, 'D. It will move into the top layer; find its slot using its other two colors."
+          },
+          {
+            "id": 3,
+            "title": "First layer — Align white corner - Situation 3",
+            "image": "/images/4x4-align-white-corner-three.png",
+            "description": "A white corner already on the bottom can still be in the wrong position, even when white faces down. If its side colors do not match both centers, place it at front-right and perform this formula: D, 'Q, 'D. Determine the correct slot from all three corner colors."
+          },
+          {
+            "id": 4,
+            "title": "First layer — Aligning the white corner on the white face",
+            "image": "/images/4x4-align-white-corner-on-face.png",
+            "description": "Turn the top until the corner is directly above its correct front-right slot. If white faces right, match the front sticker to the front center and perform this formula: D, Q, 'D. If white faces front, match the right sticker to its center and use the mirror formula: 'W, 'Q, W. If white faces up, return to situation 1. Repeat for all four corners and verify the white cross after each insertion."
+          },
+          {
+            "id": 5,
+            "title": "First layer — First layer finished",
+            "image": "/images/4x4-first-layer-finished.png",
+            "description": "The white face must be complete and the first row on all four sides must match the centers. If a white corner is in the wrong slot, eject it using situation 3 and insert it again."
+          },
+          {
+            "id": 1,
+            "title": "Second layer — Place a middle without yellow in the third layer",
+            "image": "/images/4x4-place-middle-without-yellow.png",
+            "description": "If there are no top edges without yellow, select an incorrect middle-layer edge and place it at front-right. Perform this formula: D, 'Q, 'D, 'Q, 'W, Q, W. The incorrect edge moves to the top while the white layer stays intact."
+          },
+          {
+            "id": 2,
+            "title": "Second layer — Align the middle with the side center",
+            "image": "/images/4x4-place-middle-without-yellow-center.png",
+            "description": "Choose a top-layer edge without yellow. Turn only the top until its side color matches the center facing you. Look at the color facing up: it determines whether the edge goes to the right or to the left."
+          },
+          {
+            "id": 3,
+            "title": "Second layer — Align the middle in the correct place",
+            "image": "/images/4x4-place-middle-without-yellow-correct-place.png",
+            "description": "If the top color matches the right center, perform this formula: Q, D, 'Q, 'D, 'Q, 'W, Q, W. If it matches the left center, use the mirror formula: 'Q, 'A, Q, A, Q, W, 'Q, 'W. After completing the formula, check that the white layer remained intact and the edge entered the correct slot."
+          },
+          {
+            "id": 4,
+            "title": "Second layer — Second layer finished",
+            "image": "/images/4x4-second-layer-finished.png",
+            "description": "Check the white face and the bottom two layers on all four sides. If a middle-layer edge remains flipped or misplaced, eject it using the first part and insert it again."
+          },
+          {
+            "title": "First two layers complete",
+            "description": "Check the 4x4 cube: the entire white bottom and all side rows below the top row must be solved.",
+            "image": "/images/4x4-first-layers.png"
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/1zCAOXfOblk"]
+      },
+      {
+        "id": 4,
+        "title": "Fourth step - Yellow cross",
+        "description": "From here on, select the Outer layer. The diagrams show the reduced 4x4 cube: each center contains 2×2 pieces and each edge has 2 pieces that move together. Treat all inner rows as one middle layer. Keep yellow on top and white on the bottom. Count only the four top edges. Form a yellow cross; the corners may show any color at this stage. If the cross is already complete, move on to the yellow face.",
+        "parts": [
+          {
+            "title": "OLL parity",
+            "description": "Count the four yellow edge groups facing up, excluding centers and corners. If only one or three face up, place a flipped yellow edge group at top-front (UF). Select the indicated layer before each move: a 2 before the letter is the inner slice; a 2 after the letter means two turns. Perform the entire formula, then return to Outer and continue forming the yellow cross.<p><kbd>2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2</kbd></p>",
+            "image": "/images/4x4-oll-parity.png"
+          },
+          {
+            "id": 1,
+            "title": "Only yellow center",
+            "image": "/images/4x4-only-yellow-center.png",
+            "description": "If none of the top edges faces yellow up, apply this formula: W, D, Q, 'D, 'Q, 'W. Check the new pattern before proceeding. Do not count yellow corners."
+          },
+          {
+            "id": 2,
+            "title": "Reverse yellow L",
+            "image": "/images/4x4-reverse-yellow-l.png",
+            "description": "If two yellow edges form an L, turn only the top until the yellow edges are at the back and left as in the image. Perform this formula: W, D, Q, 'D, 'Q, 'W. Check the resulting pattern."
+          },
+          {
+            "id": 3,
+            "title": "Yellow line",
+            "image": "/images/4x4-yellow-line.png",
+            "description": "If the two yellow edges form a line, turn only the top so the line is horizontal, from left to right. Perform this formula: W, D, Q, 'D, 'Q, 'W."
+          },
+          {
+            "id": 4,
+            "title": "Yellow cross finished",
+            "image": "/images/4x4-yellow-cross-finished.png",
+            "description": "In the end we need to have the cube like this:"
+          },
+          {
+            "title": "Cross on the reduced cube",
+            "description": "The cross should cover the entire center and all four yellow edge groups.",
+            "image": "/images/4x4-yellow-cross.png"
+          }
+        ],
+        "videos": [
+          "https://www.youtube.com/embed/o1vN9rdbgd8",
+          "https://www.youtube.com/embed/jGKWja7c77U",
+          "https://www.youtube.com/embed/OQG1w34ioL4"
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Fifth step - Yellow face",
+        "description": "From here on, select the Outer layer. The diagrams show the reduced 4x4 cube: each center contains 2×2 pieces and each edge has 2 pieces that move together. Treat all inner rows as one middle layer. Keep yellow on top and white on the bottom. With the yellow cross complete, compare all four corners with the seven diagrams. Small stickers drawn outside the top indicate yellow on a hidden side. Turn only the top layer until it matches one diagram exactly, apply that case’s formula and compare again. Up to three repetitions may be necessary.",
+        "parts": [
+          {
+            "id": 1,
+            "title": "Yellow face - Situation 1",
+            "image": "/images/4x4-yellow-face-situation-1.png",
+            "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
+          },
+          {
+            "id": 2,
+            "title": "Yellow face - Situation 2",
+            "image": "/images/4x4-yellow-face-situation-2.png",
+            "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
+          },
+          {
+            "id": 3,
+            "title": "Yellow face - Situation 3",
+            "image": "/images/4x4-yellow-face-situation-3.png",
+            "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
+          },
+          {
+            "id": 4,
+            "title": "Yellow face - Situation 4",
+            "image": "/images/4x4-yellow-face-situation-4.png",
+            "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
+          },
+          {
+            "id": 5,
+            "title": "Yellow face - Situation 5",
+            "image": "/images/4x4-yellow-face-situation-5.png",
+            "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
+          },
+          {
+            "id": 6,
+            "title": "Yellow face - Situation 6",
+            "image": "/images/4x4-yellow-face-situation-6-corrected.png",
+            "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
+          },
+          {
+            "id": 7,
+            "title": "Yellow face - Situation 7",
+            "image": "/images/4x4-yellow-face-situation-7.png",
+            "description": "In this part, check if the cube has this color configuration and in that position, if so, follow this formula: D, Q, 'D, Q, D, Q, Q, 'D. After that double check your cube color configuration"
+          },
+          {
+            "id": 8,
+            "title": "Yellow face finished",
+            "image": "/images/4x4-yellow-face-finished.png",
+            "description": "In the end we need to have the cube like this:"
+          },
+          {
+            "title": "Yellow face complete",
+            "description": "The corners, grouped edges and entire top center should be yellow.",
+            "image": "/images/4x4-yellow-face.png"
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/1vBv6PCrIh0"]
+      },
+      {
+        "id": 6,
+        "title": "Sixth step - Corners",
+        "description": "From here on, select the Outer layer. The diagrams show the reduced 4x4 cube: each center contains 2×2 pieces and each edge has 2 pieces that move together. Treat all inner rows as one middle layer. Keep yellow on top and white on the bottom. With the yellow face oriented, position the top-layer corners. Look at the side stickers of the two corners on each face. A matching pair is your reference, even if its color does not yet match the center.",
+        "parts": [
+          {
+            "id": 1,
+            "title": "Corners - Situation 1",
+            "image": "/images/4x4-corners-situation-1.png",
+            "description": "If no side has a matching pair of corner stickers, keep yellow on top and apply this formula from any front: D, 'S, D, W, W, 'D, S, D, W, W, D, D. This creates at least one matching pair. Find that pair and continue to the next part."
+          },
+          {
+            "id": 2,
+            "title": "Corners - Situation 2",
+            "image": "/images/4x4-corners-situation-2.png",
+            "description": "If a side has a matching corner pair, turn the top until that pair is at the front, even if it does not yet match the center. Keep yellow facing up and perform this formula: D, 'S, D, W, W, 'D, S, D, W, W, D, D. Check the other pairs. Once every side has a matching pair, turn the top to align all pairs with their centers."
+          },
+          {
+            "id": 3,
+            "title": "Corners finished",
+            "image": "/images/4x4-corners-finished.png",
+            "description": "Both upper corners on every side must match that face’s center. If every side already has matching pairs but their colors do not match the centers, turn the top until all four pairs align."
+          }
+        ],
+        "videos": ["https://www.youtube.com/embed/BlwOtdwKSJE"]
+      },
+      {
+        "id": 7,
+        "title": "Seventh step - Edges (Final)",
+        "description": "From here on, select the Outer layer. The diagrams show the reduced 4x4 cube: each center contains 2×2 pieces and each edge has 2 pieces that move together. Treat all inner rows as one middle layer. Keep yellow on top and white on the bottom. The yellow face and all corners must already be in their correct positions. Only the four top edges remain to be permuted. A completed side face is the reference for the following formulas.",
+        "parts": [
+          {
+            "title": "PLL parity",
+            "description": "With all corners aligned, if exactly two edges remain swapped (two completed side faces), this is PLL parity. If opposite, place them at top-front (UF) and top-back (UB). If adjacent, put one at UF and apply the formula; the opposite swap produces a normal edge case that can be completed with the 3x3 formulas. If no side is complete, first apply the normal case 1 formula and check again: a four-edge cycle may become a two-edge swap. Uw2 means U2 and 2U2. Return to Outer when finished.<p><kbd>2R2 U2 2R2 Uw2 2R2 Uw2 U2</kbd></p>",
+            "image": "/images/4x4-pll-parity.png"
+          },
+          {
+            "id": 1,
+            "title": "Middles - Situation 1",
+            "image": "/images/4x4-corners-finished.png",
+            "description": "If the yellow face and corners are aligned but no side is complete, keep yellow on top and apply this formula from any front: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. Then look for a completed side."
+          },
+          {
+            "id": 2,
+            "title": "Middles - Situation 2",
+            "image": "/images/4x4-middles-situation-2.png",
+            "description": "If one side is complete, keep yellow up and treat that side as the back face. Use the matching command orientation (see the map on the game commands page). Do not turn only the top layer, as that would misalign the corners."
+          },
+          {
+            "id": 3,
+            "title": "Middles - Situation 3",
+            "image": "/images/4x4-middles-situation-3.png",
+            "description": "With the completed side at the back, examine the side color of the top-right edge. If it does not match the front center, perform this formula: W, W, 'Q, A, 'D, W, W, 'A, D, 'Q, W, W. Check all six faces after the formula."
+          },
+          {
+            "id": 4,
+            "title": "Middles - Situation 4",
+            "image": "/images/4x4-middles-situation-4.png",
+            "description": "With the completed side at the back, if the side color of the top-right edge matches the front center, perform this formula: W, W, Q, A, 'D, W, W, 'A, D, Q, W, W. The three remaining edges will be permuted."
+          },
+          {
+            "id": 5,
+            "title": "Middles finished",
+            "image": "/images/4x4-middles-finished.png",
+            "description": "In the end we need to have the cube like this:"
+          },
+          {
+            "title": "Cube complete",
+            "description": "Congratulations! All six faces of the 4x4 cube are uniform and all centers, edges and corners are in place.",
+            "image": "/images/4x4-solved.png"
+          }
+        ],
+        "videos": [
+          "https://www.youtube.com/embed/Ty820-WBkPY",
+          "https://www.youtube.com/embed/HLpAL0nH10M"
+        ]
+      }
+    ]
+  }
+}

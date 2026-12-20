@@ -45,10 +45,8 @@ function PageArrow({
 function AppFooter() {
   const { pageState } = useContext(TutorialNavigationContext);
   const { currentLanguage } = useContext(PreferencesContext).language;
-  const { pathname, search } = useLocation();
-  const size = new URLSearchParams(search).get('cube');
-  const isTutorial =
-    (pathname === '/' || pathname.startsWith('/tutorial')) && size !== '4x4' && size !== '5x5';
+  const { pathname } = useLocation();
+  const isTutorial = pathname === '/' || pathname.startsWith('/tutorial');
   const en = currentLanguage === 'en-us';
 
   return (

@@ -676,6 +676,7 @@ describe('Strapi + MySQL integration', { timeout: 180000 }, () => {
     const second = await seedTutorials(app, path.resolve(__dirname, '../..'));
     assert.ok(first.created >= 0);
     assert.equal(second.created, 0);
+    assert.equal(second.refreshed, 0);
     const portuguese = success(
       await request('/api/tutorials?locale=pt-BR&filters[slug][$eq]=step-1-pt-br')
     )[0];
@@ -685,6 +686,87 @@ describe('Strapi + MySQL integration', { timeout: 180000 }, () => {
     assert.equal(portuguese.documentId, english.documentId);
     assert.ok(portuguese.parts[0].image.url.startsWith('/uploads/'));
     assert.equal(portuguese.videos.length, 2);
+
+    for (const cubeType of ['4x4', '5x5']) {
+      const localized = await Promise.all(
+        ['pt-BR', 'en-US'].map(async locale =>
+          success(
+            await request(`/api/tutorials?locale=${locale}&filters[cubeType][$eq]=${cubeType}`)
+          )
+        )
+      );
+      assert.equal(localized[0].length, 9);
+      assert.equal(localized[1].length, 9);
+      assert.deepEqual(
+        localized[0].map(entry => entry.documentId),
+        localized[1].map(entry => entry.documentId)
+      );
+      for (const entries of localized) {
+        for (const entry of entries) {
+          assert.ok(
+            entry.parts.every(part => part.image.name.startsWith(`rubiks-seed-${cubeType}-`))
+          );
+        }
+      }
+      const edgeStep = localized[0].find(entry => entry.stepNumber === 2);
+      assert.ok(edgeStep.parts.every(part => part.image.url.startsWith('/uploads/')));
+      assert.ok(edgeStep.videos.length >= 3);
+    }
+  });
+
+  it('replaces old 3x3 images in both versions of a larger tutorial without publishing draft edits', async () => {
+    const { seedTutorials } = require('../dist/src/lib/seed-tutorials.js');
+    const documents = app.documents('api::tutorial.tutorial');
+    const populate = { parts: { populate: { image: true } } };
+    const original = await documents.findFirst({
+      locale: 'pt-BR',
+      filters: { slug: 'step-1-pt-br' },
+      populate,
+    });
+    const tutorial = await documents.findFirst({
+      locale: 'pt-BR',
+      filters: { slug: '4x4-step-3-pt-br' },
+      populate,
+    });
+    const { documentId } = tutorial;
+    const locale = 'pt-BR';
+
+    await documents.update({ documentId, locale, data: { description: 'Edição pendente no CMS' } });
+    const draft = await documents.findOne({ documentId, locale, status: 'draft', populate });
+    const published = await documents.findOne({
+      documentId,
+      locale,
+      status: 'published',
+      populate,
+    });
+    for (const entry of [draft, published]) {
+      await app.db
+        .query('tutorial.part')
+        .update({ where: { id: entry.parts[0].id }, data: { image: original.parts[0].image.id } });
+    }
+    await app.db.query('api::tutorial.tutorial').update({
+      where: { id: published.id },
+      data: {
+        description:
+          'A partir daqui, selecione a camada Externa. As figuras do 3x3 representam o cubo reduzido: cada centro é um bloco de 2×2 e cada meio representa 2 peças que se movem juntas. A primeira camada é a inferior, e a terceira é a superior nesse modelo. Monte a cruz branca, encaixe as quinas brancas e depois os meios da segunda camada.',
+      },
+    });
+
+    assert.equal((await seedTutorials(app, path.resolve(__dirname, '../..'))).refreshed, 2);
+    const updatedDraft = await documents.findOne({ documentId, locale, status: 'draft', populate });
+    const updatedPublished = await documents.findOne({
+      documentId,
+      locale,
+      status: 'published',
+      populate,
+    });
+    assert.equal(updatedDraft.description, 'Edição pendente no CMS');
+    assert.equal(updatedPublished.description, published.description);
+    for (const entry of [updatedDraft, updatedPublished]) {
+      assert.equal(entry.parts[0].image.name, 'rubiks-seed-4x4-white-cross-yellow-center.png');
+    }
+    assert.equal((await seedTutorials(app, path.resolve(__dirname, '../..'))).refreshed, 0);
+    await documents.update({ documentId, locale, data: { description: published.description } });
   });
 
   it('updates only unchanged legacy control descriptions and preserves CMS edits', async () => {

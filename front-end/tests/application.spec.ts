@@ -134,9 +134,81 @@ test('uses inner layers in free play and opens the selected tutorial size', asyn
   await expect(page.getByRole('combobox', { name: 'Camada' }).locator('option')).toHaveCount(3);
   await page.getByRole('link', { name: 'Abrir tutorial' }).click();
   await expect(page).toHaveURL(/\/tutorial\/step\/3\?cube=5x5$/);
-  await expect(page.getByRole('heading', { name: 'Tutorial 5x5' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Terceiro passo - Primeira e segunda camada' })
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'Página anterior do tutorial' }).click();
+  await expect(page).toHaveURL(/\/tutorial\/step\/2\?cube=5x5$/);
+  await expect(page.getByRole('heading', { name: 'Segundo passo - Meios' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Últimos meios - Caso 10' })).toBeAttached();
   await page.getByRole('button', { name: '3x3', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Comandos do Jogo' })).toBeVisible();
+});
+
+test('navigates the 4x4 tutorial and retains the selected size across tabs', async ({ page }) => {
+  await page.goto('/tutorial');
+  await page.getByRole('button', { name: '4x4', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Comandos do Jogo - 4×4' })).toBeVisible();
+  await page.getByRole('link', { name: 'Próxima página do tutorial' }).click();
+  await expect(page).toHaveURL(/\/tutorial\/parts\?cube=4x4$/);
+  await expect(page.getByRole('heading', { name: 'Partes do cubo 4x4' })).toBeVisible();
+  await page.getByRole('link', { name: 'Próxima página do tutorial' }).click();
+  await expect(page).toHaveURL(/\/tutorial\/step\/1\?cube=4x4$/);
+  await expect(page.getByRole('heading', { name: 'Primeiro passo - Centros' })).toBeVisible();
+  await page.locator('.headerLinkContainer.rubick').click();
+  await expect(page.getByRole('button', { name: '4x4', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  await expect(page.locator('.cube [data-sticker]')).toHaveCount(96);
+  await page.getByRole('link', { name: 'tutorial', exact: true }).click();
+  await expect(page).toHaveURL(/\/tutorial\/step\/1\?cube=4x4$/);
+  await expect(page.getByRole('heading', { name: 'Primeiro passo - Centros' })).toBeVisible();
+  await page
+    .getByRole('navigation', { name: 'Páginas do tutorial' })
+    .getByRole('link', { name: 'Tutorial 9' })
+    .click();
+  await expect(page).toHaveURL(/\/tutorial\/step\/7\?cube=4x4$/);
+  await expect(page.getByRole('heading', { name: 'Paridade PLL' })).toBeAttached();
+
+  await page.locator('.headerLinkContainer.rubick').click();
+  await page.getByRole('button', { name: '5x5', exact: true }).click();
+  await page.getByRole('link', { name: 'tutorial', exact: true }).click();
+  await expect(page).toHaveURL(/\/tutorial\?cube=5x5$/);
+  await expect(page.getByRole('button', { name: '5x5', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  await expect(page.getByRole('heading', { name: 'Comandos do Jogo - 5×5' })).toBeVisible();
+
+  await page.getByRole('button', { name: '3x3', exact: true }).click();
+  await page.locator('.headerLinkContainer.rubick').click();
+  await expect(page.getByRole('button', { name: '3x3', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  await expect(page.locator('.cube [data-sticker]')).toHaveCount(54);
+});
+
+test('points a reduced 4x4 to its current layer tutorial', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() =>
+    localStorage.setItem('rubiks.ui.v1', JSON.stringify({ hintsEnabled: true }))
+  );
+  await page.goto('/rubicksCube');
+  await page.getByRole('button', { name: 'Jogo livre', exact: true }).click();
+  await page.getByRole('button', { name: '4x4', exact: true }).click();
+  // Inverse Sune creates a yellow-corner case while preserving reduction,
+  // the first two layers, and the yellow cross.
+  for (const move of ['r', 'u', 'u', 'Shift+r', 'Shift+u', 'r', 'Shift+u', 'Shift+r']) {
+    await page.keyboard.press(move);
+    await expect(page.locator('[data-cube-stage]')).toHaveAttribute('aria-busy', 'false');
+  }
+  await expect(page.getByRole('complementary', { name: 'Dica do cubo' })).toContainText(
+    'Face amarela'
+  );
+  await page.getByRole('link', { name: 'Abrir tutorial' }).click();
+  await expect(page).toHaveURL(/\/tutorial\/step\/5\?cube=4x4$/);
 });
 
 test('filters ranking by cube, orders by moves and paginates', async ({ page }) => {
